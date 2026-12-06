@@ -1,1240 +1,2652 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Disleksi Öğrenme Atölyesi</title>
-    
-    <!-- Google Fonts: Disleksi dostu, Türkçe karakter destekli Lexend ve Nunito -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Lexend', 'Nunito', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FDFBF7',
-                        ink: '#1E293B',
-                        coral: {
-                            light: '#FFE4E1',
-                            DEFAULT: '#F28B82',
-                            dark: '#D9534F'
-                        },
-                        sage: {
-                            light: '#E6F4EA',
-                            DEFAULT: '#81C995',
-                            dark: '#34A853'
-                        },
-                        skysoft: {
-                            light: '#E8F0FE',
-                            DEFAULT: '#7BAAF7',
-                            dark: '#4285F4'
-                        },
-                        butter: {
-                            light: '#FEF7E0',
-                            DEFAULT: '#FDD663',
-                            dark: '#F9AB00'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disleksi Öğrenme Atölyesi & Ders Animasyonları</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FDFBF2;
+      --card-bg: #FFFFFF;
+      --text-color: #1E293B;
+      --muted-text: #475569;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --warn: #EA580C;
+      --warn-bg: #FFEDD5;
+      --border: #CBD5E1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-size: 18px;
+      --letter-spacing: 0.04em;
+      --line-height: 1.75;
+    }
 
-    <style>
-        /* Temel Disleksi Dostu Değişkenler */
-        :root {
-            --bg-theme: #FDFBF7;
-            --font-scale: 1;
-            --letter-space: 0.02em;
-            --word-space: 0.08em;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-theme);
-            color: #1E293B;
-            font-family: 'Lexend', 'Nunito', sans-serif;
-            letter-spacing: var(--letter-space);
-            word-spacing: var(--word-space);
-            transition: background-color 0.4s ease, letter-spacing 0.3s ease;
-            overflow-x: hidden;
-            user-select: none;
-        }
+    body {
+      font-family: 'Lexend', Verdana, 'Trebuchet MS', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-size: var(--font-size);
+      letter-spacing: var(--letter-spacing);
+      line-height: var(--line-height);
+      transition: background-color 0.3s ease, font-size 0.2s ease, letter-spacing 0.2s ease;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
 
-        .scalable-text {
-            font-size: calc(1rem * var(--font-scale));
-            line-height: 1.8;
-        }
+    body.theme-cream { --bg-color: #FDFBF2; }
+    body.theme-yellow { --bg-color: #FFF9DB; }
+    body.theme-blue { --bg-color: #EBF5FB; }
+    body.theme-green { --bg-color: #EAF7EE; }
 
-        .wide-spacing {
-            --letter-space: 0.1em;
-            --word-space: 0.25em;
-        }
+    body.wide-spacing {
+      --letter-spacing: 0.14em;
+      word-spacing: 0.24em;
+    }
 
-        /* Arka Plan Süzülen Yumuşak Geometrik Şekiller */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-18px) rotate(6deg); }
-        }
-        @keyframes floatSlowReverse {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(15px) rotate(-6deg); }
-        }
-        .bg-shape-1 { animation: floatSlow 9s ease-in-out infinite; }
-        .bg-shape-2 { animation: floatSlowReverse 11s ease-in-out infinite; }
-        .bg-shape-3 { animation: floatSlow 13s ease-in-out infinite; }
+    /* Confetti Layer */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
 
-        /* Etkileşim Animasyonları */
-        @keyframes gentleShake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            50% { transform: translateX(6px); }
-            75% { transform: translateX(-4px); }
-        }
-        .animate-shake {
-            animation: gentleShake 0.4s ease-in-out;
-        }
+    /* Header & Accessibility Bar */
+    .topbar {
+      background: var(--card-bg);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
 
-        @keyframes popBounce {
-            0% { transform: scale(1); }
-            40% { transform: scale(1.18); }
-            70% { transform: scale(0.95); }
-            100% { transform: scale(1); }
-        }
-        .animate-pop {
-            animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        @keyframes starPulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.35) rotate(12deg); }
-            100% { transform: scale(1); }
-        }
-        .animate-star {
-            animation: starPulse 0.5s ease-out;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #0F172A;
+    }
 
-        /* Konfeti / Yıldız Parçacıkları */
-        .confetti-piece {
-            position: fixed;
-            pointer-events: none;
-            z-index: 100;
-            font-size: 1.5rem;
-            animation: confettiFall 1.2s ease-out forwards;
-        }
-        @keyframes confettiFall {
-            0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
-            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); }
-        }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
 
-        /* Okuma Cetveli (Reading Ruler) */
-        .reading-container {
-            position: relative;
-            overflow: hidden;
-        }
-        .reading-mask-top, .reading-mask-bottom {
-            position: absolute;
-            left: 0;
-            right: 0;
-            background: rgba(30, 41, 59, 0.14);
-            backdrop-filter: blur(1px);
-            pointer-events: none;
-            transition: height 0.08s linear, top 0.08s linear;
-            z-index: 10;
-        }
-        .reading-ruler-bar {
-            position: absolute;
-            left: 0;
-            right: 0;
-            border-top: 2px solid rgba(66, 133, 244, 0.5);
-            border-bottom: 2px solid rgba(66, 133, 244, 0.5);
-            background: rgba(253, 214, 99, 0.14);
-            pointer-events: none;
-            transition: top 0.08s linear;
-            z-index: 11;
-        }
+    .a11y-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-        /* Hece Renklendirme */
-        .syl-a { color: #1D4ED8; } /* Yumuşak koyu mavi */
-        .syl-b { color: #C2410C; } /* Yumuşak sıcak mercan/kiremit */
+    .theme-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
 
-        /* Çizim Tahtası */
-        #drawingCanvas {
-            touch-action: none;
-            cursor: crosshair;
-        }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #94A3B8;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .theme-dot:hover { transform: scale(1.12); }
+    .theme-dot.active { border: 3px solid var(--primary); transform: scale(1.1); }
+    .dot-cream { background: #FDFBF2; }
+    .dot-yellow { background: #FFF9DB; }
+    .dot-blue { background: #EBF5FB; }
+    .dot-green { background: #EAF7EE; }
 
-        /* Özel Kaydırma Çubuğu */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
-    </style>
+    .ctrl-btn {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      color: var(--text-color);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ctrl-btn:hover { background: #E2E8F0; }
+    .ctrl-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .star-box {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.25s;
+    }
+    .star-box.pop { transform: scale(1.25); }
+
+    /* Container & Navigation Tabs */
+    .container {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      justify-content: center;
+    }
+
+    .nav-tab {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-color);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s;
+    }
+    .nav-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .nav-tab .badge-new {
+      background: #F59E0B;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Card Panel */
+    .panel {
+      display: none;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease;
+    }
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #E2E8F0;
+    }
+
+    .panel-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .panel-subtitle {
+      font-size: 0.92rem;
+      color: var(--muted-text);
+      margin-top: 2px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--text-color);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover { background: #E2E8F0; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #15803D; }
+    .btn-warn { background: var(--warn); }
+    .btn-warn:hover { background: #C2410C; }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: #F1F5F9;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--primary); }
+    .pill.active {
+      background: #DBEAFE;
+      color: #1E40AF;
+      border-color: var(--primary);
+    }
+
+    /* MODULE 1: HARF AVI */
+    .hunt-banner {
+      background: #EFF6FF;
+      border: 2px solid #BFDBFE;
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .target-letter-big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 2.1rem;
+      font-weight: 800;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .hunt-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 14px;
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+    .letter-card {
+      aspect-ratio: 1;
+      background: #F8FAFC;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #0F172A;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+      user-select: none;
+    }
+    .letter-card:hover {
+      border-color: var(--primary);
+      background: #EFF6FF;
+      transform: translateY(-2px);
+    }
+    .letter-card.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #166534;
+      transform: scale(0.96);
+    }
+    .letter-card.wrong {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      animation: shake 0.35s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .feedback-msg {
+      text-align: center;
+      font-weight: 700;
+      min-height: 32px;
+      font-size: 1.05rem;
+      color: #1E40AF;
+    }
+
+    /* MODULE 2: HECE ATÖLYESİ */
+    .syllable-stage {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .word-emoji {
+      font-size: 4.5rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      animation: floatY 2.8s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .answer-slots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+      min-height: 70px;
+    }
+    .slot-box {
+      min-width: 100px;
+      height: 64px;
+      padding: 0 18px;
+      border-radius: 16px;
+      border: 3px dashed #94A3B8;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .slot-box.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: #DBEAFE;
+      color: #1E3A8A;
+    }
+    .slot-box.solved {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #166534;
+    }
+    .syllable-bank {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .syl-tile {
+      background: #FEF3C7;
+      border: 3px solid #F59E0B;
+      color: #78350F;
+      border-radius: 16px;
+      padding: 12px 24px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #D97706;
+      transition: all 0.15s;
+    }
+    .syl-tile:hover { transform: translateY(-2px); }
+    .syl-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #D97706; }
+    .syl-tile.used { opacity: 0.3; pointer-events: none; }
+
+    /* MODULE 3: ODAKLI OKUMA */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .reading-box-wrapper {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px;
+      background: var(--bg-color);
+      overflow: hidden;
+      min-height: 240px;
+      cursor: ns-resize;
+    }
+    .reading-text {
+      font-size: 1.35em;
+      line-height: 2.15;
+      position: relative;
+      z-index: 2;
+      user-select: text;
+    }
+    .reading-text p { margin-bottom: 16px; }
+    .syl-even { color: #1E3A8A; }
+    .syl-odd { color: #B45309; }
+
+    .reading-ruler {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 54px;
+      top: 40px;
+      background: rgba(250, 204, 21, 0.28);
+      border-top: 3px solid #EAB308;
+      border-bottom: 3px solid #EAB308;
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+      transition: top 0.06s linear;
+    }
+    .reading-ruler.visible { display: block; }
+
+    .custom-text-area {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px dashed #E2E8F0;
+    }
+    .custom-text-area textarea {
+      width: 100%;
+      min-height: 90px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin: 8px 0 10px;
+      resize: vertical;
+    }
+
+    /* MODULE 4: ÇİZİM TAHTASI */
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #F8FAFC;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+    }
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #CBD5E1;
+      cursor: pointer;
+    }
+    .color-swatch.active { box-shadow: 0 0 0 3px #0F172A; transform: scale(1.1); }
+    .canvas-frame {
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFFFFF;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    #draw-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* MODULE 5: DERS ANİMASYONLARI */
+    .anim-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .anim-subtab {
+      background: #F1F5F9;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text-color);
+    }
+    .anim-subtab:hover { border-color: var(--primary); }
+    .anim-subtab.active {
+      background: #1E293B;
+      color: #fff;
+      border-color: #1E293B;
+    }
+
+    .anim-scene {
+      display: none;
+    }
+    .anim-scene.active { display: block; }
+
+    .scene-canvas-wrap {
+      border: 3px solid #CBD5E1;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #E0F2FE;
+      max-width: 820px;
+      margin: 0 auto 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .scene-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .scene-controls {
+      max-width: 820px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .info-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #EFF6FF;
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .info-card p {
+      flex: 1;
+      min-width: 240px;
+      font-size: 0.96rem;
+      color: #1E293B;
+    }
+
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .slider-wrap input[type="range"] {
+      accent-color: var(--primary);
+      width: 150px;
+      cursor: pointer;
+    }
+
+    /* Fraction UI */
+    .fraction-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      max-width: 820px;
+      margin: 0 auto 18px;
+      padding: 20px;
+      background: #FFFBEB;
+      border: 3px solid #FDE68A;
+      border-radius: 20px;
+    }
+    .fraction-readout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .frac-math {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #0F172A;
+    }
+    .frac-bar {
+      width: 72px;
+      height: 5px;
+      background: #0F172A;
+      border-radius: 4px;
+      margin: 4px 0;
+    }
+    .mission-box {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .mission-box.visible { display: flex; }
+
+    @media (max-width: 640px) {
+      .panel { padding: 16px; }
+      .hunt-grid { gap: 10px; }
+      .letter-card { font-size: 1.85rem; }
+      .nav-tab { padding: 10px 13px; font-size: 0.88rem; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col relative">
+<body class="theme-cream">
+  <canvas id="confetti-canvas"></canvas>
 
-    <!-- Arka Plan Süzülen Yumuşak Şekiller -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10 opacity-40">
-        <div class="bg-shape-1 absolute top-20 left-10 w-32 h-32 rounded-full bg-butter-light border-2 border-butter/40"></div>
-        <div class="bg-shape-2 absolute top-1/2 right-8 w-40 h-40 rounded-3xl bg-skysoft-light border-2 border-skysoft/40 rotate-12"></div>
-        <div class="bg-shape-3 absolute bottom-16 left-1/4 w-28 h-28 rounded-full bg-sage-light border-2 border-sage/40"></div>
+  <!-- Üst Erişilebilirlik Çubuğu -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">✨</div>
+        <span>Disleksi Öğrenme Atölyesi</span>
+      </div>
+
+      <div class="a11y-controls">
+        <div class="theme-dots" title="Arka Plan Rengi">
+          <button class="theme-dot dot-cream active" data-theme="theme-cream" aria-label="Krem Zemin"></button>
+          <button class="theme-dot dot-yellow" data-theme="theme-yellow" aria-label="Pastel Sarı Zemin"></button>
+          <button class="theme-dot dot-blue" data-theme="theme-blue" aria-label="Pastel Mavi Zemin"></button>
+          <button class="theme-dot dot-green" data-theme="theme-green" aria-label="Pastel Yeşil Zemin"></button>
+        </div>
+        <button class="ctrl-btn" id="btn-font-dec" title="Yazıyı Küçült">A-</button>
+        <button class="ctrl-btn" id="btn-font-inc" title="Yazıyı Büyüt">A+</button>
+        <button class="ctrl-btn" id="btn-spacing" title="Harf Aralığını Genişlet">↔ Geniş Aralık</button>
+        <button class="ctrl-btn active" id="btn-sound" title="Sesleri Aç/Kapat">🔊 Ses Açık</button>
+        <div class="star-box" id="star-box" title="Kazanılan Yıldızlar">⭐ <span id="star-count">0</span></div>
+      </div>
     </div>
+  </header>
 
-    <!-- ÜST ERİŞİLEBİLİRLİK VE GÖRÜNÜM AYARLARI ÇUBUĞU -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            
-            <!-- Logo / Başlık -->
-            <button onclick="switchModule('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-skysoft to-sage flex items-center justify-center text-white text-xl shadow-sm group-hover:scale-105 transition">
-                    🦉
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-bold text-ink leading-tight">Disleksi Öğrenme Atölyesi</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">Eğlenceli ve Odaklı Çalışma Alanı</p>
-                </div>
-            </button>
+  <main class="container">
+    <!-- Ana Modül Sekmeleri -->
+    <nav class="main-nav" aria-label="Modüller">
+      <button class="nav-tab active" data-tab="tab-hunt">🔍 Harf Avı</button>
+      <button class="nav-tab" data-tab="tab-syllable">🧩 Hece Atölyesi</button>
+      <button class="nav-tab" data-tab="tab-reading">📖 Odaklı Okuma</button>
+      <button class="nav-tab" data-tab="tab-draw">✏️ Çizim Tahtası</button>
+      <button class="nav-tab" data-tab="tab-anim">🎬 Ders Animasyonları <span class="badge-new">1-8. Sınıf</span></button>
+    </nav>
 
-            <!-- Görünüm Ayarları (Erişilebilirlik) -->
-            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                
-                <!-- Arka Plan Rengi Seçici -->
-                <div class="flex items-center gap-1.5 bg-slate-100/80 px-2.5 py-1.5 rounded-2xl border border-slate-200" title="Arka Plan Rengi">
-                    <span class="text-xs font-medium text-slate-500 hidden md:inline mr-1">Zemin:</span>
-                    <button onclick="setThemeBg('#FDFBF7', this)" class="bg-btn w-6 h-6 rounded-full bg-[#FDFBF7] border-2 border-skysoft-dark shadow-sm transition hover:scale-110" title="Sıcak Krem"></button>
-                    <button onclick="setThemeBg('#FEF9E7', this)" class="bg-btn w-6 h-6 rounded-full bg-[#FEF9E7] border-2 border-slate-300 shadow-sm transition hover:scale-110" title="Pastel Sarı"></button>
-                    <button onclick="setThemeBg('#EFF6FF', this)" class="bg-btn w-6 h-6 rounded-full bg-[#EFF6FF] border-2 border-slate-300 shadow-sm transition hover:scale-110" title="Pastel Mavi"></button>
-                    <button onclick="setThemeBg('#F0FDF4', this)" class="bg-btn w-6 h-6 rounded-full bg-[#F0FDF4] border-2 border-slate-300 shadow-sm transition hover:scale-110" title="Pastel Yeşil"></button>
-                </div>
+    <!-- ==========================================
+         MODÜL 1: HARF AVI
+    ========================================== -->
+    <section id="tab-hunt" class="panel active">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">🔍 Harf Avı</h2>
+          <p class="panel-subtitle">Birbirine benzeyen harfleri ayırt etme ve görsel dikkat çalışması.</p>
+        </div>
+        <button class="btn btn-secondary" id="hunt-new-round">🔄 Yeni Tur</button>
+      </div>
 
-                <!-- Yazı Boyutu & Harf Aralığı -->
-                <div class="flex items-center gap-1 bg-slate-100/80 px-2 py-1 rounded-2xl border border-slate-200">
-                    <button onclick="changeFontSize(-0.1)" class="px-2 py-1 text-xs sm:text-sm font-bold text-ink hover:bg-white rounded-xl transition" title="Yazıyı Küçült">A-</button>
-                    <button onclick="changeFontSize(0.1)" class="px-2 py-1 text-xs sm:text-sm font-bold text-ink hover:bg-white rounded-xl transition" title="Yazıyı Büyült">A+</button>
-                    <div class="w-px h-4 bg-slate-300 mx-0.5"></div>
-                    <button id="spacingBtn" onclick="toggleSpacing()" class="px-2.5 py-1 text-xs font-semibold text-ink hover:bg-white rounded-xl transition" title="Harf Aralığını Aç/Kapat">
-                        Aralık: Normal
-                    </button>
-                </div>
+      <div class="pill-group" id="hunt-levels">
+        <button class="pill active" data-pair="b,d">b / d</button>
+        <button class="pill" data-pair="p,q">p / q</button>
+        <button class="pill" data-pair="m,n">m / n</button>
+        <button class="pill" data-pair="u,ü">u / ü</button>
+      </div>
 
-                <!-- Ses Efektleri & Sesli Okuma -->
-                <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-sage-light text-sage-dark border border-sage/40 text-xs sm:text-sm font-semibold hover:brightness-95 transition">
-                    <span id="soundIcon">🔊</span>
-                    <span class="hidden sm:inline" id="soundLabel">Ses Açık</span>
-                </button>
+      <div class="hunt-banner">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span class="target-letter-big" id="hunt-target-display">b</span>
+          <div>
+            <div style="font-weight:800; font-size:1.1rem;">Tüm "<span id="hunt-target-text">b</span>" harflerini bul!</div>
+            <div style="font-size:0.9rem; color:var(--muted-text);">Kalan hedef: <strong id="hunt-remaining">0</strong></div>
+          </div>
+        </div>
+        <button class="btn" id="hunt-speak-btn">🔊 Harfi Dinle</button>
+      </div>
 
-                <!-- Yıldız Kutusu -->
-                <div id="starBox" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-butter-light border-2 border-butter text-amber-800 font-bold shadow-sm">
-                    <span id="starIcon" class="text-lg">⭐</span>
-                    <span id="starCount" class="text-sm sm:text-base">0</span>
-                </div>
-            </div>
+      <div class="hunt-grid" id="hunt-grid"></div>
+      <div class="feedback-msg" id="hunt-feedback"></div>
+    </section>
+
+    <!-- ==========================================
+         MODÜL 2: HECE ATÖLYESİ
+    ========================================== -->
+    <section id="tab-syllable" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">🧩 Hece Atölyesi</h2>
+          <p class="panel-subtitle">Heceleri dinle ve sırayla dokunarak kelimeyi oluştur.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary" id="syl-reset-btn">↩ Temizle</button>
+          <button class="btn" id="syl-next-btn">Sonraki Kelime ➡</button>
+        </div>
+      </div>
+
+      <div class="syllable-stage">
+        <div class="word-emoji" id="syl-emoji">🍎</div>
+        <button class="btn btn-secondary" id="syl-speak-word">🔊 Kelimeyi Dinle</button>
+
+        <div class="answer-slots" id="syl-slots"></div>
+        <div class="syllable-bank" id="syl-bank"></div>
+        <div class="feedback-msg" id="syl-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MODÜL 3: ODAKLI OKUMA & CETVEL
+    ========================================== -->
+    <section id="tab-reading" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">📖 Odaklı Okuma & Cetvel</h2>
+          <p class="panel-subtitle">Satır atlamadan okumak için odak cetvelini fare veya ↑ ↓ ok tuşlarıyla hareket ettir.</p>
+        </div>
+      </div>
+
+      <div class="reading-controls">
+        <button class="btn" id="btn-toggle-ruler">📏 Odak Cetveli: Açık</button>
+        <button class="btn btn-secondary" id="btn-toggle-sylcolor">🎨 Hece Renklendirme: Kapalı</button>
+        <button class="btn btn-success" id="btn-read-aloud">🔊 Metni Oku</button>
+        <button class="btn btn-warn" id="btn-stop-speech">⏹ Durdur</button>
+      </div>
+
+      <div class="pill-group" id="sample-texts">
+        <button class="pill active" data-sample="0">🌲 Ormandaki Sincap</button>
+        <button class="pill" data-sample="1">🚀 Küçük Astronot</button>
+        <button class="pill" data-sample="2">🌊 Karadeniz Yağmuru</button>
+      </div>
+
+      <div class="reading-box-wrapper" id="reading-box">
+        <div class="reading-ruler visible" id="reading-ruler"></div>
+        <div class="reading-text" id="reading-text"></div>
+      </div>
+
+      <div class="custom-text-area">
+        <label for="custom-text-input" style="font-weight:700;">✍️ Öğretmen Alanı — Kendi Ders Metnini Ekle:</label>
+        <textarea id="custom-text-input" placeholder="Dersinizde okumak istediğiniz metni buraya yapıştırın..."></textarea>
+        <button class="btn" id="btn-apply-custom-text">📄 Metni Ekrana Yansıt</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MODÜL 4: HARF ÇİZİM TAHTASI
+    ========================================== -->
+    <section id="tab-draw" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">✏️ Harf Çizim Tahtası</h2>
+          <p class="panel-subtitle">Kesikli şablonun üzerinden geçerek veya serbest çizim yaparak pratik yap.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary" id="draw-clear">🗑️ Temizle</button>
+          <button class="btn btn-success" id="draw-save">💾 PNG İndir</button>
+        </div>
+      </div>
+
+      <div class="pill-group" id="guide-letters">
+        <button class="pill active" data-letter="b">b</button>
+        <button class="pill" data-letter="d">d</button>
+        <button class="pill" data-letter="p">p</button>
+        <button class="pill" data-letter="m">m</button>
+        <button class="pill" data-letter="n">n</button>
+        <button class="pill" data-letter="u">u</button>
+        <button class="pill" data-letter="ü">ü</button>
+        <button class="pill" data-letter="a">a</button>
+        <button class="pill" data-letter="">Boş Tahta</button>
+      </div>
+
+      <div class="draw-toolbar">
+        <button class="ctrl-btn active" data-tool="pen">🖊️ Kalem</button>
+        <button class="ctrl-btn" data-tool="highlighter">🖍️ Fosforlu</button>
+        <button class="ctrl-btn" data-tool="eraser">🧽 Silgi</button>
+
+        <div style="display:flex; gap:8px; margin:0 8px;">
+          <button class="color-swatch active" data-color="#1D4ED8" style="background:#1D4ED8;"></button>
+          <button class="color-swatch" data-color="#DC2626" style="background:#DC2626;"></button>
+          <button class="color-swatch" data-color="#16A34A" style="background:#16A34A;"></button>
+          <button class="color-swatch" data-color="#EA580C" style="background:#EA580C;"></button>
+          <button class="color-swatch" data-color="#0F172A" style="background:#0F172A;"></button>
         </div>
 
-        <!-- Modül Sekmeleri -->
-        <nav class="max-w-6xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 flex items-center gap-2 overflow-x-auto">
-            <button onclick="switchModule('home')" data-tab="home" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-ink text-white shadow-sm">
-                🏠 Ana Sayfa
-            </button>
-            <button onclick="switchModule('letterHunt')" data-tab="letterHunt" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-coral-light text-ink border border-slate-200">
-                🔍 Harf Avı
-            </button>
-            <button onclick="switchModule('syllables')" data-tab="syllables" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-butter-light text-ink border border-slate-200">
-                🧩 Hece Atölyesi
-            </button>
-            <button onclick="switchModule('reading')" data-tab="reading" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-skysoft-light text-ink border border-slate-200">
-                📖 Odaklı Okuma
-            </button>
-            <button onclick="switchModule('drawing')" data-tab="drawing" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-sage-light text-ink border border-slate-200">
-                🎨 Çizim Tahtası
-            </button>
-        </nav>
-    </header>
+        <label class="slider-wrap" style="padding:4px 10px;">
+          Kalınlık
+          <input type="range" id="draw-size" min="4" max="28" value="10" style="width:90px;">
+        </label>
+      </div>
 
-    <!-- BİLDİRİM (TOAST) ALANI -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+      <div class="canvas-frame">
+        <canvas id="draw-canvas" width="760" height="400"></canvas>
+      </div>
+    </section>
 
-    <!-- ANA İÇERİK ALANI -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- ==========================================
+         MODÜL 5: 1-8. SINIF DERS ANİMASYONLARI
+    ========================================== -->
+    <section id="tab-anim" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">🎬 1-8. Sınıf Etkileşimli Ders Animasyonları</h2>
+          <p class="panel-subtitle">Soyut konuları görselleştiren, adım adım anlatımlı canlı ders sahneleri.</p>
+        </div>
+      </div>
 
-        <!-- ==================== 0. ANA SAYFA ==================== -->
-        <section id="module-home" class="module-section space-y-8">
-            <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-10 border-2 border-slate-200/70 shadow-sm text-center space-y-4">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skysoft-light text-skysoft-dark text-sm font-semibold">
-                    ✨ Disleksi Dostu İnteraktif Eğitim Fatih EREN
-                </div>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-ink">Hoş Geldin! Bugün Hangi Maceraya Başlayalım?</h2>
-                <p class="scalable-text text-slate-600 max-w-2xl mx-auto">
-                    Harfleri keşfet, heceleri birleştir, odak cetveliyle rahatça oku veya çizim tahtasında kendi harflerini çiz. Her doğru adımda yıldız kazan!
-                </p>
+      <div class="anim-subnav" id="anim-subnav">
+        <button class="anim-subtab active" data-scene="scene-geo">⛰️ Coğrafya: Yamaç Yağışı</button>
+        <button class="anim-subtab" data-scene="scene-water">💧 Fen: Su Döngüsü</button>
+        <button class="anim-subtab" data-scene="scene-frac">🍕 Matematik: Kesirler</button>
+        <button class="anim-subtab" data-scene="scene-photo">🌱 Fen: Fotosentez</button>
+        <button class="anim-subtab" data-scene="scene-earth">🌍 Fen & Sosyal: Dünya'nın Dönüşü</button>
+      </div>
+
+      <!-- 1. COĞRAFYA: KARADENİZ & EGE -->
+      <div id="scene-geo" class="anim-scene active">
+        <div class="scene-controls">
+          <button class="btn" id="geo-btn-karadeniz">🌊 Karadeniz (Dağlar Kıyıya Paralel)</button>
+          <button class="btn btn-secondary" id="geo-btn-ege">☀️ Ege (Dağlar Kıyıya Dik)</button>
+        </div>
+
+        <div class="scene-canvas-wrap">
+          <canvas id="canvas-geo" class="scene-canvas" width="820" height="420"></canvas>
+        </div>
+
+        <div class="scene-controls" id="geo-steps">
+          <button class="pill active" data-step="0">▶ Otomatik Akış</button>
+          <button class="pill" data-step="1">1. Denizden Nemli Hava</button>
+          <button class="pill" data-step="2">2. Dağlara Ulaşma</button>
+          <button class="pill" data-step="3">3. Yağış / İç Kesime Geçiş</button>
+        </div>
+
+        <div class="info-card">
+          <p id="geo-info-text"></p>
+          <button class="btn" id="geo-speak">🔊 Sesli Anlat</button>
+        </div>
+      </div>
+
+      <!-- 2. FEN: SU DÖNGÜSÜ -->
+      <div id="scene-water" class="anim-scene">
+        <div class="scene-canvas-wrap">
+          <canvas id="canvas-water" class="scene-canvas" width="820" height="420"></canvas>
+        </div>
+
+        <div class="scene-controls">
+          <div class="slider-wrap">
+            🌡️ Sıcaklık: <strong id="water-temp-val">22°C</strong>
+            <input type="range" id="water-temp-slider" min="-5" max="35" value="22">
+          </div>
+          <span class="pill active" id="water-state-badge">🌧️ Yağmur Yağıyor</span>
+        </div>
+
+        <div class="info-card">
+          <p id="water-info-text">Güneş ısısıyla denizden buharlaşan su yükselir, soğuyup bulut oluşturur ve yağmur olarak yeryüzüne döner. Sıcaklığı 0°C altına düşürerek kar yağışını gözlemleyebilirsin!</p>
+          <button class="btn" id="water-speak">🔊 Sesli Anlat</button>
+        </div>
+      </div>
+
+      <!-- 3. MATEMATİK: KESİRLER -->
+      <div id="scene-frac" class="anim-scene">
+        <div class="scene-controls">
+          <button class="btn" id="frac-mode-pizza">🍕 Pizza</button>
+          <button class="btn btn-secondary" id="frac-mode-choco">🍫 Çikolata Barı</button>
+          <button class="btn btn-warn" id="frac-mission-btn">🎯 Mini Görev Başlat</button>
+        </div>
+
+        <div class="mission-box" id="frac-mission-box">
+          <span id="frac-mission-text">Görev yükleniyor...</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-success" id="frac-check-btn">✅ Kontrol Et</button>
+            <button class="btn btn-secondary" id="frac-close-mission">Kapat</button>
+          </div>
+        </div>
+
+        <div class="fraction-stage">
+          <canvas id="canvas-frac" width="340" height="300" style="max-width:100%; cursor:pointer;"></canvas>
+
+          <div class="fraction-readout">
+            <div class="frac-math">
+              <span id="frac-num-val" style="color:#EA580C;">3</span>
+              <div class="frac-bar"></div>
+              <span id="frac-den-val" style="color:#2563EB;">4</span>
             </div>
+            <div id="frac-turkish-read" style="font-weight:800; font-size:1.15rem; color:#1E3A8A;">Dörtte üç</div>
+            <button class="btn" id="frac-speak">🔊 Okunuşu Dinle</button>
 
-            <!-- 4 Modül Kartı -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Kart 1 -->
-                <button onclick="switchModule('letterHunt')" class="group text-left bg-white rounded-3xl p-6 border-2 border-coral/30 hover:border-coral shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-coral-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
-                        🔍
-                    </div>
-                    <div class="space-y-1.5">
-                        <h3 class="text-xl font-bold text-ink">1. Harf Avı</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            b - d, p - q, m - n ve u - ü gibi birbirine benzeyen harfleri eğlenceli baloncuklar içinde ayırt et!
-                        </p>
-                        <span class="inline-block text-xs font-bold text-coral-dark pt-1">Oyuna Başla →</span>
-                    </div>
-                </button>
-
-                <!-- Kart 2 -->
-                <button onclick="switchModule('syllables')" class="group text-left bg-white rounded-3xl p-6 border-2 border-butter/50 hover:border-butter-dark shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-butter-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
-                        🧩
-                    </div>
-                    <div class="space-y-1.5">
-                        <h3 class="text-xl font-bold text-ink">2. Hece Atölyesi</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Renkli hece bloklarına doğru sırayla tıkla, sesli dinle ve resimli kelimeleri tamamla!
-                        </p>
-                        <span class="inline-block text-xs font-bold text-amber-700 pt-1">Atölyeye Gir →</span>
-                    </div>
-                </button>
-
-                <!-- Kart 3 -->
-                <button onclick="switchModule('reading')" class="group text-left bg-white rounded-3xl p-6 border-2 border-skysoft/40 hover:border-skysoft-dark shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-skysoft-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
-                        📖
-                    </div>
-                    <div class="space-y-1.5">
-                        <h3 class="text-xl font-bold text-ink">3. Odaklı Okuma & Cetvel</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Satır takip cetveli ve renkli hece vurgusuyla rahatça oku. Öğretmenin kendi metnini de ekleyebilir!
-                        </p>
-                        <span class="inline-block text-xs font-bold text-skysoft-dark pt-1">Okumaya Geç →</span>
-                    </div>
-                </button>
-
-                <!-- Kart 4 -->
-                <button onclick="switchModule('drawing')" class="group text-left bg-white rounded-3xl p-6 border-2 border-sage/40 hover:border-sage-dark shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-sage-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
-                        🎨
-                    </div>
-                    <div class="space-y-1.5">
-                        <h3 class="text-xl font-bold text-ink">4. Harf Çizim Tahtası</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Kesikli harf şablonlarının üzerinden geçerek iz sür veya boş tahtada özgürce çizim yap ve kaydet!
-                        </p>
-                        <span class="inline-block text-xs font-bold text-sage-dark pt-1">Tahtayı Aç →</span>
-                    </div>
-                </button>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+              <div class="slider-wrap">
+                Pay (Seçilen):
+                <button class="ctrl-btn" id="pay-minus">-</button>
+                <button class="ctrl-btn" id="pay-plus">+</button>
+              </div>
+              <div class="slider-wrap">
+                Payda (Toplam):
+                <button class="ctrl-btn" id="payda-minus">-</button>
+                <button class="ctrl-btn" id="payda-plus">+</button>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- ==================== 1. HARF AVI MODÜLÜ ==================== -->
-        <section id="module-letterHunt" class="module-section hidden space-y-6">
-            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200/80 shadow-sm space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">🔍 Harf Avı</h2>
-                        <p class="text-sm text-slate-500">Seviyeni seç ve sadece hedef harfi içeren baloncuklara tıkla!</p>
-                    </div>
-                    <!-- Seviye Seçimi -->
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="initLetterHunt('bd')" data-level="bd" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-coral text-white shadow-sm transition">b / d</button>
-                        <button onclick="initLetterHunt('pq')" data-level="pq" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition">p / q</button>
-                        <button onclick="initLetterHunt('mn')" data-level="mn" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition">m / n</button>
-                        <button onclick="initLetterHunt('uu')" data-level="uu" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition">u / ü</button>
-                    </div>
-                </div>
+        <div class="info-card">
+          <p>Dilimlerin üzerine doğrudan tıklayarak veya + / - butonlarını kullanarak kesirleri oluşturabilirsin. Payda bir bütünün kaç eş parçaya bölündüğünü, pay ise kaç parçanın alındığını gösterir.</p>
+        </div>
+      </div>
 
-                <!-- Hedef Gösterge Çubuğu -->
-                <div class="flex flex-wrap items-center justify-between gap-4 bg-coral-light/60 border-2 border-coral/30 rounded-2xl p-4">
-                    <div class="flex items-center gap-4">
-                        <span class="text-sm sm:text-base font-semibold text-ink">Bulman gereken harf:</span>
-                        <button onclick="speakText(lhState.target)" class="w-14 h-14 rounded-2xl bg-white border-2 border-coral text-3xl font-extrabold text-coral-dark shadow-sm flex items-center justify-center hover:scale-105 transition" title="Harfi Dinle">
-                            <span id="lhTargetDisplay">b</span>
-                        </button>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <div class="text-sm font-bold text-ink bg-white px-4 py-2 rounded-xl border border-slate-200">
-                            Bulunan: <span id="lhFoundCount" class="text-sage-dark">0</span> / <span id="lhTotalCount">0</span>
-                        </div>
-                        <button onclick="initLetterHunt(lhState.level)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-sm font-bold text-ink transition">
-                            🔄 Yenile
-                        </button>
-                    </div>
-                </div>
+      <!-- 4. FEN: FOTOSENTEZ -->
+      <div id="scene-photo" class="anim-scene">
+        <div class="scene-controls">
+          <button class="btn" id="photo-day-btn">☀️ Gündüz (Işık Var)</button>
+          <button class="btn btn-secondary" id="photo-night-btn">🌙 Gece (Işık Yok)</button>
+        </div>
 
-                <!-- Harf Baloncukları Izgarası -->
-                <div id="lhGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 pt-2">
-                    <!-- JS ile doldurulacak -->
-                </div>
+        <div class="scene-canvas-wrap">
+          <canvas id="canvas-photo" class="scene-canvas" width="820" height="420"></canvas>
+        </div>
 
-                <!-- Seviye Tamamlandı Kutlama Alanı -->
-                <div id="lhCompleteBanner" class="hidden bg-sage-light border-2 border-sage rounded-2xl p-5 text-center space-y-3 animate-pop">
-                    <div class="text-4xl">🎉🌟🎉</div>
-                    <h3 class="text-xl font-extrabold text-sage-dark">Harikasın! Tüm hedef harfleri buldun!</h3>
-                    <button onclick="initLetterHunt(lhState.level)" class="px-6 py-2.5 rounded-2xl bg-sage-dark text-white font-bold shadow-sm hover:brightness-105 transition">
-                        Yeni Tur Başlat →
-                    </button>
-                </div>
-            </div>
-        </section>
+        <div class="info-card">
+          <p id="photo-info-text">Gündüz güneş ışığı altında bitki; kökleriyle su (H₂O), yapraklarıyla karbondioksit (CO₂) alır. Fotosentez yaparak kendi besinini üretir ve havaya oksijen (O₂) verir.</p>
+          <button class="btn" id="photo-speak">🔊 Sesli Anlat</button>
+        </div>
+      </div>
 
-        <!-- ==================== 2. HECE ATÖLYESİ MODÜLÜ ==================== -->
-        <section id="module-syllables" class="module-section hidden space-y-6">
-            <div class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-slate-200/80 shadow-sm space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">🧩 Hece Atölyesi</h2>
-                        <p class="text-sm text-slate-500">Hecelere doğru sırayla tıklayarak kelimeyi oluştur!</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span id="sylProgress" class="px-3.5 py-1.5 rounded-xl bg-butter-light text-amber-800 font-bold text-sm">1 / 8</span>
-                        <button onclick="nextSyllableWord()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold text-ink transition">
-                            Sonraki Kelime ⏭️
-                        </button>
-                    </div>
-                </div>
+      <!-- 5. FEN & SOSYAL: DÜNYA'NIN DÖNÜŞÜ -->
+      <div id="scene-earth" class="anim-scene">
+        <div class="scene-canvas-wrap">
+          <canvas id="canvas-earth" class="scene-canvas" width="820" height="420"></canvas>
+        </div>
 
-                <!-- Görsel & Sesli İpucu Alanı -->
-                <div class="flex flex-col items-center justify-center bg-butter-light/40 border-2 border-butter/40 rounded-3xl p-6 space-y-4">
-                    <div id="sylEmoji" class="text-7xl sm:text-8xl drop-shadow-sm transition-transform hover:scale-110 cursor-pointer" onclick="speakCurrentWord()" title="Kelimeyi Dinle">
-                        🐱
-                    </div>
-                    <button onclick="speakCurrentWord()" class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-butter-dark/40 text-amber-800 font-bold text-sm shadow-sm hover:bg-butter-light transition">
-                        🔊 Kelimeyi Dinle
-                    </button>
+        <div class="scene-controls">
+          <div class="slider-wrap">
+            ⏩ Dönüş Hızı:
+            <input type="range" id="earth-speed" min="0" max="4" step="0.5" value="1.5">
+          </div>
+          <span class="pill active" id="earth-turkey-status">🇹🇷 Türkiye'de şu an: ☀️ Gündüz</span>
+        </div>
 
-                    <!-- Oluşturulan Kelime Yuvaları -->
-                    <div id="sylSlots" class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                        <!-- JS ile doldurulacak -->
-                    </div>
-                </div>
+        <div class="info-card">
+          <p>Dünya kendi ekseni etrafında batıdan doğuya doğru 24 saatte bir tam tur döner. Güneş'e bakan tarafta gündüz, diğer tarafta gece yaşanır. Hızı 0 yaparak istediğin anda durdurup inceleyebilirsin.</p>
+          <button class="btn" id="earth-speak">🔊 Sesli Anlat</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                <!-- Karışık Hece Blokları -->
-                <div class="space-y-2 text-center">
-                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hece Blokları</p>
-                    <div id="sylChoices" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 min-h-[72px]">
-                        <!-- JS ile doldurulacak -->
-                    </div>
-                </div>
+  <script>
+    /* ============================================================
+       GENEL DURUM, SES, KONFETİ VE ERİŞİLEBİLİRLİK
+    ============================================================ */
+    const state = {
+      soundEnabled: true,
+      stars: 0,
+      fontSize: 18,
+      activeTab: 'tab-hunt',
+      activeAnimScene: 'scene-geo'
+    };
 
-                <!-- Kutlama Mesajı -->
-                <div id="sylSuccessBox" class="hidden text-center bg-sage-light border-2 border-sage rounded-2xl p-4 space-y-2 animate-pop">
-                    <p class="text-lg font-extrabold text-sage-dark" id="sylSuccessText">Tebrikler! KE-Dİ</p>
-                    <button onclick="nextSyllableWord()" class="px-6 py-2 rounded-2xl bg-sage-dark text-white font-bold text-sm hover:brightness-105 transition">
-                        Sıradaki Kelime →
-                    </button>
-                </div>
-            </div>
-        </section>
+    // Web Audio API ile yumuşak geri bildirim sesleri
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
 
-        <!-- ==================== 3. ODAKLI OKUMA & CETVEL MODÜLÜ ==================== -->
-        <section id="module-reading" class="module-section hidden space-y-6">
-            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200/80 shadow-sm space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">📖 Odaklı Okuma & Cetvel</h2>
-                        <p class="text-sm text-slate-500">Fareyi hareket ettirerek veya Yukarı/Aşağı ok tuşlarıyla cetveli kaydırabilirsin.</p>
-                    </div>
-                    
-                    <!-- Okuma Araçları -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button id="rulerToggleBtn" onclick="toggleRuler()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-skysoft text-white shadow-sm transition">
-                            📏 Cetvel: Açık
-                        </button>
-                        <button id="sylColorToggleBtn" onclick="toggleSyllableColoring()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-ink border border-slate-200 hover:bg-skysoft-light transition">
-                            🌈 Hece Renklendirme: Kapalı
-                        </button>
-                        <button onclick="readStoryAloud()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-sage-light text-sage-dark border border-sage/40 hover:brightness-95 transition">
-                            🔊 Metni Dinle
-                        </button>
-                    </div>
-                </div>
+    function playTone(freq, duration = 0.16, type = 'sine', delay = 0) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration + 0.02);
+    }
 
-                <!-- Hikaye Seçimi & Öğretmen Özel Metin Alanı -->
-                <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
-                    <button onclick="loadStory(0)" data-story="0" class="story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-ink text-white transition">1. Meraklı Sincap</button>
-                    <button onclick="loadStory(1)" data-story="1" class="story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition">2. Bulutların Yolculuğu</button>
-                    <button onclick="loadStory(2)" data-story="2" class="story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition">3. Küçük Deniz Yıldızı</button>
-                    <button onclick="toggleCustomTextPanel()" class="ml-auto px-3.5 py-1.5 rounded-xl text-sm font-bold bg-butter-light text-amber-800 border border-butter hover:brightness-95 transition">
-                        ✏️ Kendi Metnini Ekle
-                    </button>
-                </div>
+    function playCorrectSound() {
+      playTone(523.25, 0.12, 'triangle', 0);
+      playTone(659.25, 0.18, 'triangle', 0.08);
+    }
 
-                <!-- Öğretmen Kendi Metnini Ekleme Paneli -->
-                <div id="customTextPanel" class="hidden bg-butter-light/40 border-2 border-butter/60 rounded-2xl p-4 space-y-3">
-                    <label for="customTextInput" class="block text-sm font-bold text-ink">Öğretmen Notu: Ders metninizi buraya yapıştırın</label>
-                    <textarea id="customTextInput" rows="4" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-skysoft bg-white" placeholder="Örneğin: Küçük kedi bahçede renkli kelebekleri izliyordu..."></textarea>
-                    <div class="flex justify-end gap-2">
-                        <button onclick="toggleCustomTextPanel()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition">Vazgeç</button>
-                        <button onclick="applyCustomText()" class="px-5 py-2 rounded-xl text-sm font-bold bg-skysoft-dark text-white hover:brightness-105 transition">Metni Uygula</button>
-                    </div>
-                </div>
+    function playWrongSound() {
+      playTone(240, 0.18, 'sine', 0);
+    }
 
-                <!-- Okuma Alanı & Cetvel Maskesi -->
-                <div id="readingArea" class="reading-container rounded-2xl border-2 border-slate-200 bg-cream p-6 sm:p-10 min-h-[280px] select-text">
-                    <div id="maskTop" class="reading-mask-top top-0" style="height: 0px;"></div>
-                    <div id="rulerBar" class="reading-ruler-bar" style="top: 40px; height: 48px;"></div>
-                    <div id="maskBottom" class="reading-mask-bottom bottom-0" style="top: 88px;"></div>
+    function playWinSound() {
+      playTone(523.25, 0.14, 'triangle', 0);
+      playTone(659.25, 0.14, 'triangle', 0.11);
+      playTone(783.99, 0.16, 'triangle', 0.22);
+      playTone(1046.5, 0.32, 'triangle', 0.34);
+    }
 
-                    <div id="storyContent" class="scalable-text text-lg sm:text-xl leading-loose font-medium text-ink relative z-0 space-y-4">
-                        <!-- JS ile doldurulacak -->
-                    </div>
-                </div>
-            </div>
-        </section>
+    function speakTR(text, rate = 0.9) {
+      if (!state.soundEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'tr-TR';
+      utter.rate = rate;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
 
-        <!-- ==================== 4. HARF ÇİZİM TAHTASI MODÜLÜ ==================== -->
-        <section id="module-drawing" class="module-section hidden space-y-6">
-            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200/80 shadow-sm space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">🎨 Harf Çizim Tahtası</h2>
-                        <p class="text-sm text-slate-500">Kesikli harfin üzerinden geç veya boş tahtada özgürce çiz!</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="clearCanvas()" class="px-4 py-2 rounded-xl bg-coral-light text-coral-dark font-bold text-sm hover:brightness-95 transition">
-                            🗑️ Temizle
-                        </button>
-                        <button onclick="downloadCanvas()" class="px-4 py-2 rounded-xl bg-sage-dark text-white font-bold text-sm hover:brightness-105 transition">
-                            💾 Resim İndir (PNG)
-                        </button>
-                    </div>
-                </div>
+    function addStar(amount = 1) {
+      state.stars += amount;
+      document.getElementById('star-count').textContent = state.stars;
+      const box = document.getElementById('star-box');
+      box.classList.remove('pop');
+      void box.offsetWidth;
+      box.classList.add('pop');
+      setTimeout(() => box.classList.remove('pop'), 350);
+    }
 
-                <!-- Şablon Seçici -->
-                <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                    <span class="text-xs font-bold text-slate-500 mr-1">Şablon:</span>
-                    <button onclick="setTemplate('b', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-skysoft text-white shadow-sm transition">b</button>
-                    <button onclick="setTemplate('d', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">d</button>
-                    <button onclick="setTemplate('p', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">p</button>
-                    <button onclick="setTemplate('q', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">q</button>
-                    <button onclick="setTemplate('a', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">a</button>
-                    <button onclick="setTemplate('e', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">e</button>
-                    <button onclick="setTemplate('m', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">m</button>
-                    <button onclick="setTemplate('n', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">n</button>
-                    <button onclick="setTemplate('', this)" class="tpl-btn px-3 h-10 rounded-xl font-bold text-sm bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">Boş Tahta</button>
-                </div>
+    // Konfeti Efekti
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRunning = false;
 
-                <!-- Fırça ve Renk Araçları -->
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                    <!-- Renkler -->
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-slate-500">Renk:</span>
-                        <button onclick="setBrushColor('#1E293B', this)" class="color-btn w-7 h-7 rounded-full bg-[#1E293B] ring-2 ring-offset-2 ring-skysoft-dark transition"></button>
-                        <button onclick="setBrushColor('#4285F4', this)" class="color-btn w-7 h-7 rounded-full bg-[#4285F4] transition hover:scale-110"></button>
-                        <button onclick="setBrushColor('#D9534F', this)" class="color-btn w-7 h-7 rounded-full bg-[#D9534F] transition hover:scale-110"></button>
-                        <button onclick="setBrushColor('#34A853', this)" class="color-btn w-7 h-7 rounded-full bg-[#34A853] transition hover:scale-110"></button>
-                        <button onclick="setBrushColor('#F9AB00', this)" class="color-btn w-7 h-7 rounded-full bg-[#F9AB00] transition hover:scale-110"></button>
-                        <button onclick="setBrushColor('#9333EA', this)" class="color-btn w-7 h-7 rounded-full bg-[#9333EA] transition hover:scale-110"></button>
-                    </div>
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
 
-                    <!-- Kalem Tipleri -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="setBrushMode('thin', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-slate-100 transition">✏️ İnce</button>
-                        <button onclick="setBrushMode('thick', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white transition">🖌️ Kalın</button>
-                        <button onclick="setBrushMode('highlighter', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-butter-light transition">🖍️ Fosforlu</button>
-                        <button onclick="setBrushMode('eraser', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-coral-light transition">🧼 Silgi</button>
-                    </div>
-                </div>
+    function launchConfetti() {
+      const colors = ['#3B82F6', '#F59E0B', '#10B981', '#EC4899', '#8B5CF6', '#EF4444'];
+      for (let i = 0; i < 95; i++) {
+        confettiPieces.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.3,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 12 - 3,
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 110 + Math.random() * 40
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        animateConfetti();
+      }
+    }
 
-                <!-- Canvas Alanı -->
-                <div id="canvasWrapper" class="relative w-full h-[360px] sm:h-[420px] rounded-2xl border-2 border-dashed border-slate-300 bg-white overflow-hidden shadow-inner">
-                    <canvas id="drawingCanvas" class="w-full h-full block"></canvas>
-                </div>
-            </div>
-        </section>
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter(p => p.life > 0);
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.rot += p.vrot;
+        p.life--;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rot * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        confettiCtx.restore();
+      }
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
 
-    </main>
+    // Erişilebilirlik Çubuğu Kontrolleri
+    document.querySelectorAll('.theme-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        document.body.classList.remove('theme-cream', 'theme-yellow', 'theme-blue', 'theme-green');
+        document.body.classList.add(dot.dataset.theme);
+      });
+    });
 
-    <!-- ALT BİLGİ -->
-    <footer class="text-center py-4 text-xs text-slate-400">
-        Disleksi Öğrenme Atölyesi • Sevgi ve sabırla öğrenmek için tasarlandı 💛
-    </footer>
+    document.getElementById('btn-font-inc').addEventListener('click', () => {
+      state.fontSize = Math.min(25, state.fontSize + 2);
+      document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+    });
 
-    <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
-    <script>
-        /* ==========================================================================
-           1. GENEL DURUM (STATE), SES EFEKTLERİ VE ERİŞİLEBİLİRLİK
-           ========================================================================== */
-        const appState = {
-            stars: 0,
-            soundEnabled: true,
-            fontScale: 1,
-            wideSpacing: false,
-            activeModule: 'home'
-        };
+    document.getElementById('btn-font-dec').addEventListener('click', () => {
+      state.fontSize = Math.max(14, state.fontSize - 2);
+      document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+    });
 
-        // Web Audio API ile yumuşak ses efektleri (Harici ses dosyası gerektirmez)
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        let audioCtx = null;
+    document.getElementById('btn-spacing').addEventListener('click', (e) => {
+      document.body.classList.toggle('wide-spacing');
+      e.currentTarget.classList.toggle('active');
+    });
 
-        function playTone(freq, duration = 0.15, type = 'sine', volume = 0.15) {
-            if (!appState.soundEnabled) return;
-            try {
-                if (!audioCtx) audioCtx = new AudioCtx();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (e) { /* Sessizce devam et */ }
-        }
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      e.currentTarget.classList.toggle('active', state.soundEnabled);
+      e.currentTarget.textContent = state.soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+      if (!state.soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
 
-        function playSuccessSound() {
-            playTone(523.25, 0.12, 'sine', 0.15); // C5
-            setTimeout(() => playTone(659.25, 0.14, 'sine', 0.15), 90); // E5
-            setTimeout(() => playTone(783.99, 0.25, 'sine', 0.18), 180); // G5
-        }
+    // Ana Sekme Geçişleri
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeTab = btn.dataset.tab;
+        document.getElementById(state.activeTab).classList.add('active');
+        if (state.activeTab === 'tab-draw') drawBoardRender();
+        if (state.activeTab === 'tab-anim' && state.activeAnimScene === 'scene-frac') renderFractionCanvas();
+      });
+    });
 
-        function playSoftErrorSound() {
-            playTone(260, 0.18, 'triangle', 0.1);
-        }
+    /* ============================================================
+       MODÜL 1: HARF AVI
+    ============================================================ */
+    let huntPair = ['b', 'd'];
+    let huntTarget = 'b';
+    let huntRemaining = 0;
 
-        // Türkçe Sesli Okuma (SpeechSynthesis)
-        function speakText(text) {
-            if (!appState.soundEnabled || !('speechSynthesis' in window)) return;
-            try {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = 'tr-TR';
-                utter.rate = 0.88; // Çocuklar için biraz daha anlaşılır hız
-                utter.pitch = 1.05;
-                window.speechSynthesis.speak(utter);
-            } catch (e) { /* Desteklenmiyorsa sessiz geç */ }
-        }
+    function startHuntRound() {
+      huntTarget = huntPair[Math.floor(Math.random() * 2)];
+      const other = huntTarget === huntPair[0] ? huntPair[1] : huntPair[0];
+      const totalCells = 16;
+      const targetCount = 6 + Math.floor(Math.random() * 3); // 6-8 adet hedef
+      huntRemaining = targetCount;
 
-        // Yıldız Ekleme & Konfeti Efekti
-        function addStar(amount = 1, originEl = null) {
-            appState.stars += amount;
-            document.getElementById('starCount').textContent = appState.stars;
-            const icon = document.getElementById('starIcon');
-            icon.classList.remove('animate-star');
-            void icon.offsetWidth;
-            icon.classList.add('animate-star');
+      const letters = [];
+      for (let i = 0; i < targetCount; i++) letters.push(huntTarget);
+      for (let i = targetCount; i < totalCells; i++) letters.push(other);
+      letters.sort(() => Math.random() - 0.5);
 
-            if (originEl) {
-                spawnConfetti(originEl);
-            }
-        }
+      document.getElementById('hunt-target-display').textContent = huntTarget;
+      document.getElementById('hunt-target-text').textContent = huntTarget;
+      document.getElementById('hunt-remaining').textContent = huntRemaining;
+      document.getElementById('hunt-feedback').textContent = '';
 
-        function spawnConfetti(el) {
-            const rect = el.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const symbols = ['⭐', '✨', '🌟', '🎉'];
-
-            for (let i = 0; i < 8; i++) {
-                const piece = document.createElement('div');
-                piece.className = 'confetti-piece';
-                piece.textContent = symbols[i % symbols.length];
-                piece.style.left = `${cx}px`;
-                piece.style.top = `${cy}px`;
-                const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.5);
-                const dist = 50 + Math.random() * 60;
-                piece.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-                piece.style.setProperty('--ty', `${Math.sin(angle) * dist - 30}px`);
-                piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 360}deg`);
-                document.body.appendChild(piece);
-                setTimeout(() => piece.remove(), 1200);
-            }
-        }
-
-        // Toast Bildirim (alert yerine)
-        function showToast(msg) {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = 'bg-ink text-white px-4 py-2.5 rounded-2xl shadow-lg text-sm font-semibold animate-pop';
-            toast.textContent = msg;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 2600);
-        }
-
-        // Görünüm Ayarları Fonksiyonları
-        function setThemeBg(color, btn) {
-            document.documentElement.style.setProperty('--bg-theme', color);
-            document.querySelectorAll('.bg-btn').forEach(b => b.classList.replace('border-skysoft-dark', 'border-slate-300'));
-            if (btn) btn.classList.replace('border-slate-300', 'border-skysoft-dark');
-        }
-
-        function changeFontSize(delta) {
-            appState.fontScale = Math.min(1.4, Math.max(0.85, +(appState.fontScale + delta).toFixed(2)));
-            document.documentElement.style.setProperty('--font-scale', appState.fontScale);
-        }
-
-        function toggleSpacing() {
-            appState.wideSpacing = !appState.wideSpacing;
-            document.body.classList.toggle('wide-spacing', appState.wideSpacing);
-            document.getElementById('spacingBtn').textContent = appState.wideSpacing ? 'Aralık: Geniş' : 'Aralık: Normal';
-        }
-
-        function toggleSound() {
-            appState.soundEnabled = !appState.soundEnabled;
-            const btn = document.getElementById('soundToggleBtn');
-            const icon = document.getElementById('soundIcon');
-            const label = document.getElementById('soundLabel');
-            if (appState.soundEnabled) {
-                icon.textContent = '🔊';
-                label.textContent = 'Ses Açık';
-                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-sage-light text-sage-dark border border-sage/40 text-xs sm:text-sm font-semibold hover:brightness-95 transition';
-                playTone(500, 0.1);
+      const grid = document.getElementById('hunt-grid');
+      grid.innerHTML = '';
+      letters.forEach(ch => {
+        const card = document.createElement('button');
+        card.className = 'letter-card';
+        card.textContent = ch;
+        card.addEventListener('click', () => {
+          if (card.classList.contains('correct')) return;
+          if (ch === huntTarget) {
+            card.classList.add('correct');
+            huntRemaining--;
+            document.getElementById('hunt-remaining').textContent = huntRemaining;
+            if (huntRemaining === 0) {
+              playWinSound();
+              launchConfetti();
+              addStar(1);
+              document.getElementById('hunt-feedback').textContent = '🎉 Harikasın! Tüm "' + huntTarget + '" harflerini buldun! +1 Yıldız';
+              speakTR('Harikasın! Tüm harfleri buldun.');
             } else {
-                icon.textContent = '🔇';
-                label.textContent = 'Ses Kapalı';
-                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-100 text-slate-500 border border-slate-200 text-xs sm:text-sm font-semibold hover:brightness-95 transition';
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+              playCorrectSound();
+              document.getElementById('hunt-feedback').textContent = '👏 Süper, devam et!';
             }
+          } else {
+            card.classList.remove('wrong');
+            void card.offsetWidth;
+            card.classList.add('wrong');
+            playWrongSound();
+            document.getElementById('hunt-feedback').textContent = '🔎 Dikkatli bak, bu "' + ch + '" harfi. Biz "' + huntTarget + '" arıyoruz.';
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#hunt-levels .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#hunt-levels .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        huntPair = pill.dataset.pair.split(',');
+        startHuntRound();
+      });
+    });
+
+    document.getElementById('hunt-new-round').addEventListener('click', startHuntRound);
+    document.getElementById('hunt-speak-btn').addEventListener('click', () => {
+      speakTR('Aradığımız harf: ' + huntTarget);
+    });
+    startHuntRound();
+
+    /* ============================================================
+       MODÜL 2: HECE ATÖLYESİ
+    ============================================================ */
+    const syllableWords = [
+      { emoji: '🍎', word: 'elma', syls: ['el', 'ma'] },
+      { emoji: '✏️', word: 'kalem', syls: ['ka', 'lem'] },
+      { emoji: '🚗', word: 'araba', syls: ['a', 'ra', 'ba'] },
+      { emoji: '🦋', word: 'kelebek', syls: ['ke', 'le', 'bek'] },
+      { emoji: '📖', word: 'kitap', syls: ['ki', 'tap'] },
+      { emoji: '☀️', word: 'güneş', syls: ['gü', 'neş'] },
+      { emoji: '🐟', word: 'balık', syls: ['ba', 'lık'] },
+      { emoji: '🏫', word: 'okul', syls: ['o', 'kul'] },
+      { emoji: '🎒', word: 'çanta', syls: ['çan', 'ta'] },
+      { emoji: '✈️', word: 'uçak', syls: ['u', 'çak'] },
+      { emoji: '👓', word: 'gözlük', syls: ['göz', 'lük'] },
+      { emoji: '🐢', word: 'kaplumbağa', syls: ['kap', 'lum', 'ba', 'ğa'] }
+    ];
+
+    let sylIdx = 0;
+    let sylAnswer = [];
+    let sylShuffled = [];
+    let sylSolved = false;
+
+    function loadSyllableWord() {
+      const item = syllableWords[sylIdx];
+      sylAnswer = [];
+      sylSolved = false;
+      sylShuffled = item.syls.map((text, idx) => ({ text, id: idx, used: false }));
+      // Karıştır (en azından mümkünse farklı sırada olsun)
+      for (let i = 0; i < 4; i++) {
+        sylShuffled.sort(() => Math.random() - 0.5);
+        if (sylShuffled.map(x => x.text).join('') !== item.word) break;
+      }
+
+      document.getElementById('syl-emoji').textContent = item.emoji;
+      document.getElementById('syl-feedback').textContent = '';
+      renderSyllableUI();
+    }
+
+    function renderSyllableUI() {
+      const item = syllableWords[sylIdx];
+      const slotsEl = document.getElementById('syl-slots');
+      const bankEl = document.getElementById('syl-bank');
+      slotsEl.innerHTML = '';
+      bankEl.innerHTML = '';
+
+      for (let i = 0; i < item.syls.length; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'slot-box' + (sylAnswer[i] ? ' filled' : '') + (sylSolved ? ' solved' : '');
+        slot.textContent = sylAnswer[i] ? sylAnswer[i].text : '';
+        if (sylAnswer[i] && !sylSolved) {
+          slot.addEventListener('click', () => {
+            const removed = sylAnswer.splice(i, 1)[0];
+            const tile = sylShuffled.find(t => t.id === removed.id);
+            if (tile) tile.used = false;
+            document.getElementById('syl-feedback').textContent = '';
+            renderSyllableUI();
+          });
         }
+        slotsEl.appendChild(slot);
+      }
 
-        // Modül Geçişi
-        function switchModule(modName) {
-            appState.activeModule = modName;
-            document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
-            document.getElementById(`module-${modName}`).classList.remove('hidden');
+      sylShuffled.forEach(tile => {
+        const btn = document.createElement('button');
+        btn.className = 'syl-tile' + (tile.used ? ' used' : '');
+        btn.textContent = tile.text;
+        btn.addEventListener('click', () => {
+          if (tile.used || sylSolved) return;
+          speakTR(tile.text, 0.85);
+          tile.used = true;
+          sylAnswer.push(tile);
+          renderSyllableUI();
+          checkSyllableAnswer();
+        });
+        bankEl.appendChild(btn);
+      });
+    }
 
-            document.querySelectorAll('.nav-tab').forEach(tab => {
-                if (tab.dataset.tab === modName) {
-                    tab.className = 'nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-ink text-white shadow-sm';
-                } else {
-                    tab.className = 'nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-slate-100 text-ink border border-slate-200';
-                }
-            });
+    function checkSyllableAnswer() {
+      const item = syllableWords[sylIdx];
+      if (sylAnswer.length < item.syls.length) return;
+      const attempt = sylAnswer.map(x => x.text).join('');
+      if (attempt === item.word) {
+        sylSolved = true;
+        renderSyllableUI();
+        playWinSound();
+        launchConfetti();
+        addStar(1);
+        document.getElementById('syl-feedback').textContent = '🎉 Tebrikler! "' + item.syls.join('-') + ' → ' + item.word.toUpperCase() + '" (+1 Yıldız)';
+        setTimeout(() => speakTR('Tebrikler! ' + item.word), 350);
+      } else {
+        playWrongSound();
+        document.getElementById('syl-feedback').textContent = '🤔 Hecelerin sırasını tekrar deneyelim. Kutulara tıklayıp geri alabilirsin.';
+      }
+    }
 
-            if (modName === 'drawing') {
-                setTimeout(resizeCanvas, 50);
-            }
+    document.getElementById('syl-reset-btn').addEventListener('click', () => {
+      sylAnswer = [];
+      sylSolved = false;
+      sylShuffled.forEach(t => t.used = false);
+      document.getElementById('syl-feedback').textContent = '';
+      renderSyllableUI();
+    });
+
+    document.getElementById('syl-next-btn').addEventListener('click', () => {
+      sylIdx = (sylIdx + 1) % syllableWords.length;
+      loadSyllableWord();
+    });
+
+    document.getElementById('syl-speak-word').addEventListener('click', () => {
+      speakTR(syllableWords[sylIdx].word, 0.82);
+    });
+    loadSyllableWord();
+
+    /* ============================================================
+       MODÜL 3: ODAKLI OKUMA & CETVEL
+    ============================================================ */
+    const sampleTexts = [
+      'Küçük sincap Fındık, sonbahar sabahı meşe ağacının dallarında zıplıyordu. Kış için topladığı palamutları güvenli yuvasına tek tek taşıdı. Arkadaşı kirpi ile selamlaşıp güneşin tadını çıkardı.',
+      'Ege pencereden parlak yıldızlara bakmayı çok severdi. Bir gece hayalinde mavi bir roketle Ay yüzeyine indi. Orada zıplarken yer çekiminin ne kadar hafif olduğunu fark etti.',
+      'Karadeniz kıyılarında dağlar denize paralel uzanır. Denizden gelen nemli bulutlar dik yamaçlara çarpıp yükselir. Bu yüzden kıyılarda her mevsim bol yağış görülür ve ormanlar yemyeşil kalır.'
+    ];
+
+    let currentReadingText = sampleTexts[0];
+    let rulerVisible = true;
+    let sylColorOn = false;
+    let rulerY = 38;
+
+    // Basit Türkçe heceleyici (görsel renklendirme için)
+    function splitTurkishWord(word) {
+      const vowels = 'aeıioöuüAEIİOÖUÜ';
+      const syls = [];
+      let w = word;
+      while (w.length > 0) {
+        let vIdx = -1;
+        for (let i = 0; i < w.length; i++) {
+          if (vowels.includes(w[i])) { vIdx = i; break; }
         }
-
-        /* ==========================================================================
-           2. MODÜL 1: HARF AVI (b-d-p-q, m-n, u-ü)
-           ========================================================================== */
-        const lhLevels = {
-            bd: { pairs: ['b', 'd'], distractors: ['p', 'b', 'd', 'q'] },
-            pq: { pairs: ['p', 'q'], distractors: ['p', 'q', 'b', 'd'] },
-            mn: { pairs: ['m', 'n'], distractors: ['m', 'n', 'u', 'r'] },
-            uu: { pairs: ['u', 'ü'], distractors: ['u', 'ü', 'n', 'ö'] }
-        };
-
-        const lhState = { level: 'bd', target: 'b', total: 0, found: 0 };
-
-        function initLetterHunt(levelKey) {
-            lhState.level = levelKey;
-            const cfg = lhLevels[levelKey];
-            lhState.target = cfg.pairs[Math.floor(Math.random() * cfg.pairs.length)];
-            lhState.found = 0;
-
-            // Seviye buton stillerini güncelle
-            document.querySelectorAll('.lh-level-btn').forEach(btn => {
-                if (btn.dataset.level === levelKey) {
-                    btn.className = 'lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-coral text-white shadow-sm transition';
-                } else {
-                    btn.className = 'lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition';
-                }
-            });
-
-            // 15 adet harf kartı oluştur (en az 5-6 tanesi hedef harf olsun)
-            const totalCards = 15;
-            const targetCount = 5 + Math.floor(Math.random() * 2);
-            lhState.total = targetCount;
-
-            const cards = [];
-            for (let i = 0; i < targetCount; i++) cards.push(lhState.target);
-            const others = cfg.distractors.filter(c => c !== lhState.target);
-            for (let i = targetCount; i < totalCards; i++) {
-                cards.push(others[Math.floor(Math.random() * others.length)]);
-            }
-            // Karıştır
-            cards.sort(() => Math.random() - 0.5);
-
-            document.getElementById('lhTargetDisplay').textContent = lhState.target;
-            document.getElementById('lhFoundCount').textContent = '0';
-            document.getElementById('lhTotalCount').textContent = lhState.total;
-            document.getElementById('lhCompleteBanner').classList.add('hidden');
-
-            const grid = document.getElementById('lhGrid');
-            grid.innerHTML = '';
-
-            const pastelBgs = ['bg-skysoft-light/60', 'bg-butter-light/60', 'bg-coral-light/50', 'bg-sage-light/60'];
-
-            cards.forEach((letter, idx) => {
-                const btn = document.createElement('button');
-                const bg = pastelBgs[idx % pastelBgs.length];
-                btn.className = `${bg} h-20 sm:h-24 rounded-3xl border-2 border-slate-200/80 text-4xl font-extrabold text-ink shadow-sm hover:scale-105 hover:border-skysoft transition flex items-center justify-center focus:outline-none`;
-                btn.textContent = letter;
-                btn.onclick = () => handleLetterClick(btn, letter);
-                grid.appendChild(btn);
-            });
+        if (vIdx === -1) {
+          if (syls.length > 0) syls[syls.length - 1] += w;
+          else syls.push(w);
+          break;
         }
+        let nextV = -1;
+        for (let i = vIdx + 1; i < w.length; i++) {
+          if (vowels.includes(w[i])) { nextV = i; break; }
+        }
+        if (nextV === -1) {
+          syls.push(w);
+          break;
+        }
+        const consBetween = nextV - vIdx - 1;
+        let cut = vIdx + 1;
+        if (consBetween === 0) cut = vIdx + 1;
+        else if (consBetween === 1) cut = vIdx + 1;
+        else if (consBetween === 2) cut = vIdx + 2;
+        else cut = vIdx + 3;
+        syls.push(w.slice(0, cut));
+        w = w.slice(cut);
+      }
+      return syls;
+    }
 
-        function handleLetterClick(btn, letter) {
-            if (btn.dataset.found === 'true') return;
+    function renderReadingText() {
+      const container = document.getElementById('reading-text');
+      const paragraphs = currentReadingText.split(/\n+/).filter(Boolean);
+      container.innerHTML = '';
 
-            if (letter === lhState.target) {
-                btn.dataset.found = 'true';
-                btn.className = 'bg-sage text-white h-20 sm:h-24 rounded-3xl border-2 border-sage-dark text-4xl font-extrabold shadow-md flex items-center justify-center animate-pop';
-                lhState.found++;
-                document.getElementById('lhFoundCount').textContent = lhState.found;
-                playSuccessSound();
-                addStar(1, btn);
-
-                if (lhState.found === lhState.total) {
-                    document.getElementById('lhCompleteBanner').classList.remove('hidden');
-                    speakText('Harikasın! Tüm harfleri buldun.');
-                }
+      paragraphs.forEach(pText => {
+        const p = document.createElement('p');
+        if (!sylColorOn) {
+          p.textContent = pText;
+        } else {
+          const tokens = pText.split(/(\s+)/);
+          tokens.forEach(tok => {
+            if (/^\s+$/.test(tok)) {
+              p.appendChild(document.createTextNode(tok));
             } else {
-                btn.classList.remove('animate-shake');
-                void btn.offsetWidth;
-                btn.classList.add('animate-shake');
-                playSoftErrorSound();
+              const parts = splitTurkishWord(tok);
+              parts.forEach((part, idx) => {
+                const span = document.createElement('span');
+                span.className = idx % 2 === 0 ? 'syl-even' : 'syl-odd';
+                span.textContent = part;
+                p.appendChild(span);
+              });
             }
+          });
         }
+        container.appendChild(p);
+      });
+    }
 
-        /* ==========================================================================
-           3. MODÜL 2: HECE ATÖLYESİ
-           ========================================================================== */
-        const syllableWords = [
-            { word: 'KEDİ', emoji: '🐱', syllables: ['KE', 'Dİ'] },
-            { word: 'GÜNEŞ', emoji: '☀️', syllables: ['GÜ', 'NEŞ'] },
-            { word: 'KİTAP', emoji: '📚', syllables: ['Kİ', 'TAP'] },
-            { word: 'ÇİÇEK', emoji: '🌸', syllables: ['Çİ', 'ÇEK'] },
-            { word: 'KELEBEK', emoji: '🦋', syllables: ['KE', 'LE', 'BEK'] },
-            { word: 'ARMUT', emoji: '🍐', syllables: ['AR', 'MUT'] },
-            { word: 'BALIK', emoji: '🐟', syllables: ['BA', 'LIK'] },
-            { word: 'YILDIZ', emoji: '⭐', syllables: ['YIL', 'DIZ'] }
+    const readingBox = document.getElementById('reading-box');
+    const readingRuler = document.getElementById('reading-ruler');
+
+    function moveRuler(y) {
+      const maxY = Math.max(0, readingBox.clientHeight - 54);
+      rulerY = Math.max(0, Math.min(maxY, y));
+      readingRuler.style.top = rulerY + 'px';
+    }
+
+    readingBox.addEventListener('mousemove', (e) => {
+      if (!rulerVisible) return;
+      const rect = readingBox.getBoundingClientRect();
+      moveRuler(e.clientY - rect.top - 27);
+    });
+
+    readingBox.addEventListener('touchmove', (e) => {
+      if (!rulerVisible) return;
+      const rect = readingBox.getBoundingClientRect();
+      moveRuler(e.touches[0].clientY - rect.top - 27);
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (state.activeTab !== 'tab-reading' || !rulerVisible) return;
+      if (document.activeElement.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveRuler(rulerY + 34); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); moveRuler(rulerY - 34); }
+    });
+
+    document.getElementById('btn-toggle-ruler').addEventListener('click', (e) => {
+      rulerVisible = !rulerVisible;
+      readingRuler.classList.toggle('visible', rulerVisible);
+      e.currentTarget.textContent = rulerVisible ? '📏 Odak Cetveli: Açık' : '📏 Odak Cetveli: Kapalı';
+    });
+
+    document.getElementById('btn-toggle-sylcolor').addEventListener('click', (e) => {
+      sylColorOn = !sylColorOn;
+      e.currentTarget.textContent = sylColorOn ? '🎨 Hece Renklendirme: Açık' : '🎨 Hece Renklendirme: Kapalı';
+      e.currentTarget.classList.toggle('btn-secondary', !sylColorOn);
+      renderReadingText();
+    });
+
+    document.getElementById('btn-read-aloud').addEventListener('click', () => speakTR(currentReadingText, 0.82));
+    document.getElementById('btn-stop-speech').addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    document.querySelectorAll('#sample-texts .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#sample-texts .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentReadingText = sampleTexts[Number(pill.dataset.sample)];
+        renderReadingText();
+      });
+    });
+
+    document.getElementById('btn-apply-custom-text').addEventListener('click', () => {
+      const val = document.getElementById('custom-text-input').value.trim();
+      if (!val) return;
+      currentReadingText = val;
+      document.querySelectorAll('#sample-texts .pill').forEach(p => p.classList.remove('active'));
+      renderReadingText();
+    });
+    renderReadingText();
+
+    /* ============================================================
+       MODÜL 4: HARF ÇİZİM TAHTASI
+    ============================================================ */
+    const drawCanvas = document.getElementById('draw-canvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    const strokeCanvas = document.createElement('canvas');
+    strokeCanvas.width = drawCanvas.width;
+    strokeCanvas.height = drawCanvas.height;
+    const strokeCtx = strokeCanvas.getContext('2d');
+
+    let drawGuideLetter = 'b';
+    let drawTool = 'pen';
+    let drawColor = '#1D4ED8';
+    let drawSize = 10;
+    let isDrawing = false;
+    let lastPt = null;
+
+    function drawBoardRender() {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      drawCtx.fillStyle = '#FFFFFF';
+      drawCtx.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+
+      // Defter kılavuz çizgileri
+      drawCtx.strokeStyle = '#E2E8F0';
+      drawCtx.lineWidth = 2;
+      [100, 200, 300].forEach(y => {
+        drawCtx.beginPath();
+        drawCtx.setLineDash(y === 200 ? [8, 8] : []);
+        drawCtx.moveTo(24, y);
+        drawCtx.lineTo(drawCanvas.width - 24, y);
+        drawCtx.stroke();
+      });
+      drawCtx.setLineDash([]);
+
+      // Kesikli harf şablonu
+      if (drawGuideLetter) {
+        drawCtx.save();
+        drawCtx.font = '700 250px Lexend, Verdana, sans-serif';
+        drawCtx.textAlign = 'center';
+        drawCtx.textBaseline = 'middle';
+        drawCtx.lineWidth = 4;
+        drawCtx.setLineDash([10, 10]);
+        drawCtx.strokeStyle = '#94A3B8';
+        drawCtx.strokeText(drawGuideLetter, drawCanvas.width / 2, 208);
+        drawCtx.restore();
+      }
+
+      // Kullanıcının çizimleri
+      drawCtx.drawImage(strokeCanvas, 0, 0);
+    }
+
+    function getCanvasPoint(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * drawCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * drawCanvas.height
+      };
+    }
+
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      drawCanvas.setPointerCapture(e.pointerId);
+      lastPt = getCanvasPoint(e);
+    });
+
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      const pt = getCanvasPoint(e);
+      strokeCtx.save();
+      strokeCtx.lineCap = 'round';
+      strokeCtx.lineJoin = 'round';
+      if (drawTool === 'eraser') {
+        strokeCtx.globalCompositeOperation = 'destination-out';
+        strokeCtx.lineWidth = drawSize * 2.2;
+      } else if (drawTool === 'highlighter') {
+        strokeCtx.globalAlpha = 0.25;
+        strokeCtx.strokeStyle = drawColor;
+        strokeCtx.lineWidth = drawSize * 2.4;
+      } else {
+        strokeCtx.strokeStyle = drawColor;
+        strokeCtx.lineWidth = drawSize;
+      }
+      strokeCtx.beginPath();
+      strokeCtx.moveTo(lastPt.x, lastPt.y);
+      strokeCtx.lineTo(pt.x, pt.y);
+      strokeCtx.stroke();
+      strokeCtx.restore();
+      lastPt = pt;
+      drawBoardRender();
+    });
+
+    drawCanvas.addEventListener('pointerup', () => { isDrawing = false; });
+    drawCanvas.addEventListener('pointercancel', () => { isDrawing = false; });
+
+    document.querySelectorAll('#guide-letters .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#guide-letters .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        drawGuideLetter = p.dataset.letter;
+        strokeCtx.clearRect(0, 0, strokeCanvas.width, strokeCanvas.height);
+        drawBoardRender();
+      });
+    });
+
+    document.querySelectorAll('.draw-toolbar .ctrl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.draw-toolbar .ctrl-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        drawTool = btn.dataset.tool;
+      });
+    });
+
+    document.querySelectorAll('.color-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        drawColor = sw.dataset.color;
+      });
+    });
+
+    document.getElementById('draw-size').addEventListener('input', (e) => {
+      drawSize = Number(e.target.value);
+    });
+
+    document.getElementById('draw-clear').addEventListener('click', () => {
+      strokeCtx.clearRect(0, 0, strokeCanvas.width, strokeCanvas.height);
+      drawBoardRender();
+    });
+
+    document.getElementById('draw-save').addEventListener('click', () => {
+      drawBoardRender();
+      const link = document.createElement('a');
+      link.download = 'harf_calismasi.png';
+      link.href = drawCanvas.toDataURL('image/png');
+      link.click();
+    });
+    drawBoardRender();
+
+    /* ============================================================
+       MODÜL 5: 1-8. SINIF DERS ANİMASYONLARI
+    ============================================================ */
+    document.querySelectorAll('#anim-subnav .anim-subtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#anim-subnav .anim-subtab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.anim-scene').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeAnimScene = btn.dataset.scene;
+        document.getElementById(state.activeAnimScene).classList.add('active');
+        if (state.activeAnimScene === 'scene-frac') renderFractionCanvas();
+      });
+    });
+
+    /* --- ANİMASYON 1: COĞRAFYA (KARADENİZ vs EGE) --- */
+    const geoCanvas = document.getElementById('canvas-geo');
+    const geoCtx = geoCanvas.getContext('2d');
+    let geoMode = 'karadeniz'; // 'karadeniz' | 'ege'
+    let geoStep = 0; // 0: otomatik, 1, 2, 3
+
+    const geoClouds = Array.from({ length: 5 }, (_, i) => ({
+      t: i / 5,
+      offsetY: (i % 2) * 14 - 7
+    }));
+    const geoRain = Array.from({ length: 55 }, () => ({
+      x: 280 + Math.random() * 190,
+      y: 120 + Math.random() * 210,
+      vy: 4 + Math.random() * 3
+    }));
+
+    function updateGeoInfo() {
+      const el = document.getElementById('geo-info-text');
+      if (geoMode === 'karadeniz') {
+        const texts = [
+          'Karadeniz’de dağlar kıyıya PARALEL ve duvar gibi dik uzanır. Denizden gelen nemli hava dağa çarpıp yükselir, soğur ve denize bakan yamaca her mevsim bol yamaç yağışı bırakır.',
+          '1. Aşama: Karadeniz üzerinden buharlaşan nemli hava kütlesi rüzgarla kıyıdaki yüksek dağlara doğru hareket eder.',
+          '2. Aşama: Kıyıya paralel uzanan dik dağlar duvar gibi set oluşturur. Nemli hava bu yamaca çarpıp zorunlu olarak yukarı yükselir ve soğur.',
+          '3. Aşama: Soğuyup yoğuşan bulutlar tüm yağışı denize bakan yamaca bırakır! Bu yüzden kıyı yemyeşil olur, dağın arka (iç) kısmı ise daha kurak kalır.'
         ];
-
-        let sylIdx = 0;
-        let sylCurrentStep = 0;
-
-        function loadSyllableWord() {
-            const item = syllableWords[sylIdx];
-            sylCurrentStep = 0;
-
-            document.getElementById('sylProgress').textContent = `${sylIdx + 1} / ${syllableWords.length}`;
-            document.getElementById('sylEmoji').textContent = item.emoji;
-            document.getElementById('sylSuccessBox').classList.add('hidden');
-
-            // Yuvaları oluştur
-            const slotsEl = document.getElementById('sylSlots');
-            slotsEl.innerHTML = '';
-            item.syllables.forEach((_, i) => {
-                const slot = document.createElement('div');
-                slot.id = `syl-slot-${i}`;
-                slot.className = 'min-w-[76px] h-16 px-4 rounded-2xl border-2 border-dashed border-amber-400 bg-white/80 flex items-center justify-center text-2xl font-extrabold text-ink transition';
-                slot.textContent = '?';
-                slotsEl.appendChild(slot);
-            });
-
-            // Karışık hece bloklarını oluştur
-            const shuffled = item.syllables.map((s, i) => ({ text: s, origIdx: i }));
-            // En azından sırası karışık olsun
-            shuffled.sort(() => Math.random() - 0.5);
-            if (shuffled.every((x, i) => x.origIdx === i) && shuffled.length > 1) {
-                shuffled.reverse();
-            }
-
-            const choicesEl = document.getElementById('sylChoices');
-            choicesEl.innerHTML = '';
-            const blockColors = [
-                'bg-skysoft-light border-skysoft text-skysoft-dark',
-                'bg-coral-light border-coral text-coral-dark',
-                'bg-sage-light border-sage text-sage-dark'
-            ];
-
-            shuffled.forEach((sylObj, i) => {
-                const btn = document.createElement('button');
-                btn.className = `${blockColors[i % blockColors.length]} min-w-[84px] h-16 px-6 rounded-2xl border-2 text-2xl font-extrabold shadow-sm hover:scale-105 transition`;
-                btn.textContent = sylObj.text;
-                btn.onclick = () => handleSyllableClick(btn, sylObj.text, item);
-                choicesEl.appendChild(btn);
-            });
-        }
-
-        function handleSyllableClick(btn, sylText, item) {
-            speakText(sylText.toLowerCase());
-            if (sylText === item.syllables[sylCurrentStep]) {
-                // Doğru hece
-                const slot = document.getElementById(`syl-slot-${sylCurrentStep}`);
-                slot.textContent = sylText;
-                slot.className = 'min-w-[76px] h-16 px-4 rounded-2xl border-2 border-sage-dark bg-sage text-white flex items-center justify-center text-2xl font-extrabold shadow-sm animate-pop';
-                btn.classList.add('opacity-0', 'pointer-events-none', 'scale-75');
-                sylCurrentStep++;
-                playTone(580 + sylCurrentStep * 80, 0.12);
-
-                if (sylCurrentStep === item.syllables.length) {
-                    // Kelime tamamlandı
-                    setTimeout(() => {
-                        playSuccessSound();
-                        addStar(2, slot);
-                        speakText(item.word.toLowerCase());
-                        document.getElementById('sylSuccessText').textContent = `Harika! ${item.syllables.join(' - ')} = ${item.word}`;
-                        document.getElementById('sylSuccessBox').classList.remove('hidden');
-                    }, 350);
-                }
-            } else {
-                btn.classList.remove('animate-shake');
-                void btn.offsetWidth;
-                btn.classList.add('animate-shake');
-                playSoftErrorSound();
-            }
-        }
-
-        function speakCurrentWord() {
-            speakText(syllableWords[sylIdx].word.toLowerCase());
-        }
-
-        function nextSyllableWord() {
-            sylIdx = (sylIdx + 1) % syllableWords.length;
-            loadSyllableWord();
-        }
-
-        /* ==========================================================================
-           4. MODÜL 3: ODAKLI OKUMA, CETVEL VE HECE RENKLENDİRME
-           ========================================================================== */
-        const stories = [
-            {
-                title: 'Meraklı Sincap',
-                text: 'Küçük sincap Fındık, güneşli bir sabah ormana çıktı. Ağaçların arasında parlak kırmızı bir elma gördü. Elmayı yavaşça kokladı ve arkadaşlarıyla paylaşmaya karar verdi. Birlikte yemek her zaman daha güzeldi.'
-            },
-            {
-                title: 'Bulutların Yolculuğu',
-                text: 'Gökyüzünde bembeyaz iki bulut rüzgarla dans ediyordu. Aşağıdaki mavi denize ve yeşil tepelere el salladılar. Akşam olunca gökyüzü turuncu ve pembe renklere boyandı. Bulutlar yumuşak bir uykuya daldı.'
-            },
-            {
-                title: 'Küçük Deniz Yıldızı',
-                text: 'Mavi denizin dibinde sarı bir deniz yıldızı yaşardı. Her gün renkli balıklarla saklambaç oynardı. Bir gün parlak bir deniz kabuğu buldu. Kabuğu kulağına dayayınca dalgaların tatlı şarkısını dinledi.'
-            }
+        el.textContent = texts[geoStep];
+      } else {
+        const texts = [
+          'Ege Bölgesi’nde dağlar kıyıya DİK uzanır. Denizden gelen nemli hava ve bulutlar, dağların arasındaki geniş vadilerden geçerek iç kesimlere kadar rahatça ulaşır.',
+          '1. Aşama: Ege Denizi’nden gelen ılık ve nemli hava kıyıya doğru ilerler.',
+          '2. Aşama: Dağlar kıyıya dik uzandığı için arada geniş geçitler (vadiler) vardır. Rüzgar ve bulutlar bir engelle karşılaşmadan vadilerden süzülür.',
+          '3. Aşama: Deniz etkisi ve yağış sadece kıyıda kalmaz, iç kesimlere kadar yayılır. Bu yüzden kıyı ile iç kesim arasındaki iklim farkı Karadeniz’e göre daha azdır.'
         ];
+        el.textContent = texts[geoStep];
+      }
+    }
 
-        let currentStoryText = stories[0].text;
-        let rulerEnabled = true;
-        let sylColorEnabled = false;
-        let rulerY = 48;
+    document.getElementById('geo-btn-karadeniz').addEventListener('click', () => {
+      geoMode = 'karadeniz';
+      document.getElementById('geo-btn-karadeniz').className = 'btn';
+      document.getElementById('geo-btn-ege').className = 'btn btn-secondary';
+      updateGeoInfo();
+    });
 
-        // Türkçe Heceleme Algoritması (Ünlü harf tabanlı)
-        function syllabifyTurkishWord(word) {
-            const vowels = 'aeıioöuüAEIİOÖUÜ';
-            const vowelIndices = [];
-            for (let i = 0; i < word.length; i++) {
-                if (vowels.includes(word[i])) vowelIndices.push(i);
-            }
-            if (vowelIndices.length <= 1) return [word];
+    document.getElementById('geo-btn-ege').addEventListener('click', () => {
+      geoMode = 'ege';
+      document.getElementById('geo-btn-ege').className = 'btn';
+      document.getElementById('geo-btn-karadeniz').className = 'btn btn-secondary';
+      updateGeoInfo();
+    });
 
-            const parts = [];
-            let start = 0;
-            for (let i = 0; i < vowelIndices.length - 1; i++) {
-                const v1 = vowelIndices[i];
-                const v2 = vowelIndices[i + 1];
-                const consonantsBetween = v2 - v1 - 1;
-                let cut;
-                if (consonantsBetween === 0) {
-                    cut = v1 + 1;
-                } else if (consonantsBetween === 1) {
-                    cut = v1 + 1;
-                } else {
-                    cut = v2 - 1;
-                }
-                parts.push(word.slice(start, cut));
-                start = cut;
-            }
-            parts.push(word.slice(start));
-            return parts;
+    document.querySelectorAll('#geo-steps .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#geo-steps .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        geoStep = Number(p.dataset.step);
+        updateGeoInfo();
+      });
+    });
+
+    document.getElementById('geo-speak').addEventListener('click', () => {
+      speakTR(document.getElementById('geo-info-text').textContent, 0.9);
+    });
+    updateGeoInfo();
+
+    function drawCloud(ctx, x, y, scale, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.arc(22, -6, 26, 0, Math.PI * 2);
+      ctx.arc(46, 0, 20, 0, Math.PI * 2);
+      ctx.arc(22, 10, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTree(ctx, x, y, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#78350F';
+      ctx.fillRect(-3, 0, 6, 14);
+      ctx.fillStyle = '#15803D';
+      ctx.beginPath();
+      ctx.moveTo(0, -24);
+      ctx.lineTo(-12, 2);
+      ctx.lineTo(12, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 12 * Math.cos(ang - 0.5), y2 - 12 * Math.sin(ang - 0.5));
+      ctx.lineTo(x2 - 12 * Math.cos(ang + 0.5), y2 - 12 * Math.sin(ang + 0.5));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderGeoScene(time) {
+      const w = geoCanvas.width, h = geoCanvas.height;
+      // Gökyüzü
+      const skyGrad = geoCtx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, geoMode === 'karadeniz' ? '#93C5FD' : '#BAE6FD');
+      skyGrad.addColorStop(1, '#F0F9FF');
+      geoCtx.fillStyle = skyGrad;
+      geoCtx.fillRect(0, 0, w, h);
+
+      if (geoMode === 'karadeniz') {
+        // Deniz (Sol taraf)
+        const seaGrad = geoCtx.createLinearGradient(0, 320, 0, h);
+        seaGrad.addColorStop(0, '#0284C7');
+        seaGrad.addColorStop(1, '#0369A1');
+        geoCtx.fillStyle = seaGrad;
+        geoCtx.fillRect(0, 330, 310, 90);
+
+        // Dalgalar
+        geoCtx.strokeStyle = 'rgba(255,255,255,0.45)';
+        geoCtx.lineWidth = 2.5;
+        for (let r = 0; r < 3; r++) {
+          geoCtx.beginPath();
+          for (let x = 0; x <= 300; x += 15) {
+            const wy = 345 + r * 22 + Math.sin(x * 0.05 + time * 0.004 + r) * 3;
+            if (x === 0) geoCtx.moveTo(x, wy); else geoCtx.lineTo(x, wy);
+          }
+          geoCtx.stroke();
         }
 
-        function renderStory() {
-            const container = document.getElementById('storyContent');
-            if (!sylColorEnabled) {
-                container.textContent = currentStoryText;
-            } else {
-                // Kelimeleri koruyarak hece renklendirme uygula
-                const tokens = currentStoryText.split(/(\s+)/);
-                container.innerHTML = tokens.map(token => {
-                    if (/^\s+$/.test(token)) return token;
-                    // Noktalama işaretlerini ayır
-                    const match = token.match(/^([^a-zA-ZçğıöşüÇĞİÖŞÜ]*)([a-zA-ZçğıöşüÇĞİÖŞÜ]+)([^a-zA-ZçğıöşüÇĞİÖŞÜ]*)$/);
-                    if (!match) return token;
-                    const [, pre, core, post] = match;
-                    const syls = syllabifyTurkishWord(core);
-                    const colored = syls.map((s, idx) => `<span class="${idx % 2 === 0 ? 'syl-a' : 'syl-b'}">${s}</span>`).join('');
-                    return `${pre}${colored}${post}`;
-                }).join('');
-            }
-        }
+        // Dik Karadeniz Dağları (Kıyıya paralel duvar gibi)
+        // Yeşil denize bakan yamaç
+        geoCtx.fillStyle = '#166534';
+        geoCtx.beginPath();
+        geoCtx.moveTo(260, 420);
+        geoCtx.lineTo(295, 330);
+        geoCtx.lineTo(435, 130);
+        geoCtx.lineTo(525, 105);
+        geoCtx.lineTo(525, 420);
+        geoCtx.closePath();
+        geoCtx.fill();
 
-        function loadStory(index) {
-            currentStoryText = stories[index].text;
-            document.querySelectorAll('.story-btn').forEach(btn => {
-                if (Number(btn.dataset.story) === index) {
-                    btn.className = 'story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-ink text-white transition';
-                } else {
-                    btn.className = 'story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition';
-                }
-            });
-            renderStory();
-        }
+        // Arka (iç kesim) daha kurak/kahverengi yamaç
+        geoCtx.fillStyle = '#A16207';
+        geoCtx.beginPath();
+        geoCtx.moveTo(525, 105);
+        geoCtx.lineTo(665, 315);
+        geoCtx.lineTo(820, 335);
+        geoCtx.lineTo(820, 420);
+        geoCtx.lineTo(525, 420);
+        geoCtx.closePath();
+        geoCtx.fill();
 
-        function toggleCustomTextPanel() {
-            document.getElementById('customTextPanel').classList.toggle('hidden');
-        }
+        // Dağ zirvesinde hafif sis/kar
+        geoCtx.fillStyle = '#E2E8F0';
+        geoCtx.beginPath();
+        geoCtx.moveTo(492, 114);
+        geoCtx.lineTo(525, 105);
+        geoCtx.lineTo(552, 145);
+        geoCtx.lineTo(522, 136);
+        geoCtx.closePath();
+        geoCtx.fill();
 
-        function applyCustomText() {
-            const val = document.getElementById('customTextInput').value.trim();
-            if (!val) {
-                showToast('Lütfen önce bir metin yazın veya yapıştırın.');
-                return;
-            }
-            currentStoryText = val;
-            document.querySelectorAll('.story-btn').forEach(btn => {
-                btn.className = 'story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition';
-            });
-            renderStory();
-            toggleCustomTextPanel();
-            showToast('Özel metin okuma alanına eklendi!');
-        }
-
-        function toggleSyllableColoring() {
-            sylColorEnabled = !sylColorEnabled;
-            const btn = document.getElementById('sylColorToggleBtn');
-            btn.textContent = sylColorEnabled ? '🌈 Hece Renklendirme: Açık' : '🌈 Hece Renklendirme: Kapalı';
-            btn.className = sylColorEnabled
-                ? 'px-4 py-2 rounded-2xl text-sm font-bold bg-butter text-amber-900 shadow-sm transition'
-                : 'px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-ink border border-slate-200 hover:bg-skysoft-light transition';
-            renderStory();
-        }
-
-        function toggleRuler() {
-            rulerEnabled = !rulerEnabled;
-            const btn = document.getElementById('rulerToggleBtn');
-            btn.textContent = rulerEnabled ? '📏 Cetvel: Açık' : '📏 Cetvel: Kapalı';
-            btn.className = rulerEnabled
-                ? 'px-4 py-2 rounded-2xl text-sm font-bold bg-skysoft text-white shadow-sm transition'
-                : 'px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-ink border border-slate-200 transition';
-
-            ['maskTop', 'rulerBar', 'maskBottom'].forEach(id => {
-                document.getElementById(id).style.display = rulerEnabled ? 'block' : 'none';
-            });
-        }
-
-        function updateRulerPosition(y) {
-            const area = document.getElementById('readingArea');
-            const barHeight = 48;
-            const maxY = Math.max(0, area.clientHeight - barHeight);
-            rulerY = Math.max(0, Math.min(y - barHeight / 2, maxY));
-
-            document.getElementById('maskTop').style.height = `${rulerY}px`;
-            document.getElementById('rulerBar').style.top = `${rulerY}px`;
-            document.getElementById('maskBottom').style.top = `${rulerY + barHeight}px`;
-        }
-
-        function readStoryAloud() {
-            speakText(currentStoryText);
-        }
-
-        // Cetvel için fare, dokunmatik ve klavye olayları
-        const readingArea = document.getElementById('readingArea');
-        readingArea.addEventListener('mousemove', (e) => {
-            if (!rulerEnabled) return;
-            const rect = readingArea.getBoundingClientRect();
-            updateRulerPosition(e.clientY - rect.top);
-        });
-        readingArea.addEventListener('touchmove', (e) => {
-            if (!rulerEnabled) return;
-            const rect = readingArea.getBoundingClientRect();
-            updateRulerPosition(e.touches[0].clientY - rect.top);
-        }, { passive: true });
-
-        window.addEventListener('keydown', (e) => {
-            if (appState.activeModule !== 'reading' || !rulerEnabled) return;
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                updateRulerPosition(rulerY + 24 + 28);
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                updateRulerPosition(rulerY + 24 - 28);
-            }
-        });
-
-        /* ==========================================================================
-           5. MODÜL 4: HARF ÇİZİM TAHTASI (CANVAS)
-           ========================================================================== */
-        const canvas = document.getElementById('drawingCanvas');
-        const ctx = canvas.getContext('2d');
-        let isDrawing = false;
-        let currentTemplate = 'b';
-        let brushColor = '#1E293B';
-        let brushMode = 'thick'; // thin, thick, highlighter, eraser
-
-        function resizeCanvas() {
-            const wrapper = document.getElementById('canvasWrapper');
-            if (!wrapper.clientWidth) return;
-            canvas.width = wrapper.clientWidth;
-            canvas.height = wrapper.clientHeight;
-            drawTemplate();
-        }
-
-        function drawTemplate() {
-            ctx.save();
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Hafif defter kılavuz çizgileri
-            ctx.strokeStyle = '#E2E8F0';
-            ctx.lineWidth = 1.5;
-            ctx.setLineDash([6, 6]);
-            const midY = canvas.height / 2;
-            [midY - 85, midY, midY + 85].forEach(y => {
-                ctx.beginPath();
-                ctx.moveTo(20, y);
-                ctx.lineTo(canvas.width - 20, y);
-                ctx.stroke();
-            });
-
-            // Kesikli Harf Şablonu
-            if (currentTemplate) {
-                const fontSize = Math.min(canvas.width * 0.55, canvas.height * 0.72);
-                ctx.font = `700 ${fontSize}px Lexend, sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.lineWidth = 4;
-                ctx.strokeStyle = '#94A3B8';
-                ctx.setLineDash([12, 10]);
-                ctx.strokeText(currentTemplate, canvas.width / 2, canvas.height / 2 + 10);
-            }
-            ctx.restore();
-        }
-
-        function setTemplate(letter, btn) {
-            currentTemplate = letter;
-            document.querySelectorAll('.tpl-btn').forEach(b => {
-                b.className = b.textContent.length > 1
-                    ? 'tpl-btn px-3 h-10 rounded-xl font-bold text-sm bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition'
-                    : 'tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition';
-            });
-            btn.className = btn.textContent.length > 1
-                ? 'tpl-btn px-3 h-10 rounded-xl font-bold text-sm bg-skysoft text-white shadow-sm transition'
-                : 'tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-skysoft text-white shadow-sm transition';
-            drawTemplate();
-            if (letter) speakText(letter);
-        }
-
-        function setBrushColor(color, btn) {
-            brushColor = color;
-            if (brushMode === 'eraser') setBrushMode('thick', document.querySelectorAll('.tool-btn')[1]);
-            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-skysoft-dark'));
-            btn.classList.add('ring-2', 'ring-offset-2', 'ring-skysoft-dark');
-        }
-
-        function setBrushMode(mode, btn) {
-            brushMode = mode;
-            document.querySelectorAll('.tool-btn').forEach(b => {
-                b.className = 'tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-slate-100 transition';
-            });
-            btn.className = 'tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white transition';
-        }
-
-        function getPos(e) {
-            const rect = canvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return { x: clientX - rect.left, y: clientY - rect.top };
-        }
-
-        function startDraw(e) {
-            isDrawing = true;
-            const pos = getPos(e);
-            ctx.beginPath();
-            ctx.moveTo(pos.x, pos.y);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.setLineDash([]);
-
-            if (brushMode === 'eraser') {
-                ctx.strokeStyle = '#FFFFFF';
-                ctx.lineWidth = 24;
-                ctx.globalAlpha = 1;
-            } else if (brushMode === 'highlighter') {
-                ctx.strokeStyle = brushColor;
-                ctx.lineWidth = 22;
-                ctx.globalAlpha = 0.25;
-            } else if (brushMode === 'thin') {
-                ctx.strokeStyle = brushColor;
-                ctx.lineWidth = 4;
-                ctx.globalAlpha = 1;
-            } else {
-                ctx.strokeStyle = brushColor;
-                ctx.lineWidth = 10;
-                ctx.globalAlpha = 1;
-            }
-        }
-
-        function draw(e) {
-            if (!isDrawing) return;
-            if (e.cancelable) e.preventDefault();
-            const pos = getPos(e);
-            ctx.lineTo(pos.x, pos.y);
-            ctx.stroke();
-        }
-
-        function endDraw() {
-            if (!isDrawing) return;
-            isDrawing = false;
-            ctx.closePath();
-            ctx.globalAlpha = 1;
-        }
-
-        function clearCanvas() {
-            drawTemplate();
-            playTone(320, 0.08);
-        }
-
-        function downloadCanvas() {
-            // Beyaz zeminli temiz PNG çıktısı al
-            const tempCanvas = document.createElement('canvas');
-            tempCanvas.width = canvas.width;
-            tempCanvas.height = canvas.height;
-            const tCtx = tempCanvas.getContext('2d');
-            tCtx.fillStyle = '#FFFFFF';
-            tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
-            tCtx.drawImage(canvas, 0, 0);
-
-            const link = document.createElement('a');
-            link.download = `harf-cizimi-${currentTemplate || 'serbest'}.png`;
-            link.href = tempCanvas.toDataURL('image/png');
-            link.click();
-            showToast('Çizim resim olarak indirildi! 🎉');
-            addStar(1);
-        }
-
-        canvas.addEventListener('mousedown', startDraw);
-        canvas.addEventListener('mousemove', draw);
-        window.addEventListener('mouseup', endDraw);
-        canvas.addEventListener('touchstart', startDraw, { passive: false });
-        canvas.addEventListener('touchmove', draw, { passive: false });
-        canvas.addEventListener('touchend', endDraw);
-        window.addEventListener('resize', () => {
-            if (appState.activeModule === 'drawing') resizeCanvas();
+        // Denize bakan yamaçtaki gür orman ağaçları
+        [[325, 305], [355, 265], [385, 225], [415, 185], [345, 325], [395, 290], [450, 240]].forEach(([tx, ty]) => {
+          drawTree(geoCtx, tx, ty, 0.95);
         });
 
-        /* ==========================================================================
-           6. BAŞLANGIÇ YÜKLEMESİ
-           ========================================================================== */
-        window.onload = () => {
-            initLetterHunt('bd');
-            loadSyllableWord();
-            loadStory(0);
-        };
-    </script>
+        // Nemli hava okları
+        const showPhase1 = geoStep === 0 || geoStep === 1;
+        const showPhase2 = geoStep === 0 || geoStep === 2;
+        const showPhase3 = geoStep === 0 || geoStep === 3;
+
+        if (showPhase1) {
+          const shift = (time * 0.05) % 40;
+          drawArrow(geoCtx, 60 + shift, 270, 145 + shift, 270, '#0284C7');
+          drawArrow(geoCtx, 130 + shift, 230, 215 + shift, 230, '#0284C7');
+        }
+        if (showPhase2) {
+          const lift = (time * 0.04) % 30;
+          drawArrow(geoCtx, 280 + lift * 0.7, 265 - lift, 360 + lift * 0.7, 175 - lift, '#1D4ED8');
+        }
+
+        // Bulutların dağa doğru gelip yükselmesi ve koyulaşması
+        geoClouds.forEach(c => {
+          if (geoStep === 0) c.t = (c.t + 0.0022) % 1;
+          let progress = c.t;
+          if (geoStep === 1) progress = 0.15 + (c.t * 0.25);
+          if (geoStep === 2) progress = 0.45 + (c.t * 0.22);
+          if (geoStep === 3) progress = 0.65 + (c.t * 0.30);
+
+          const cx = 40 + progress * 410;
+          let cy = 220 + c.offsetY;
+          if (cx > 240) {
+            cy = 220 - ((cx - 240) / 210) * 140 + c.offsetY;
+          }
+          const isDark = cx > 300;
+          const color = isDark ? '#475569' : '#FFFFFF';
+          drawCloud(geoCtx, cx, cy, isDark ? 1.1 : 0.9, color);
+        });
+
+        // Yamaç Yağışı (Sadece denize bakan dik yamaca)
+        if (showPhase3) {
+          geoCtx.strokeStyle = '#1D4ED8';
+          geoCtx.lineWidth = 2.6;
+          geoRain.forEach(r => {
+            r.y += r.vy;
+            r.x += 0.6;
+            const slopeY = 330 - ((r.x - 295) / 230) * 220;
+            if (r.y > Math.min(345, slopeY + 25) || r.x > 495) {
+              r.x = 300 + Math.random() * 175;
+              r.y = 95 + Math.random() * 55;
+            }
+            geoCtx.beginPath();
+            geoCtx.moveTo(r.x, r.y);
+            geoCtx.lineTo(r.x + 3, r.y + 13);
+            geoCtx.stroke();
+          });
+        }
+
+        // Etiketler
+        geoCtx.fillStyle = '#FFFFFF';
+        geoCtx.font = '700 16px Lexend, sans-serif';
+        geoCtx.fillText('KARADENİZ (Nem Kaynağı)', 22, 390);
+        geoCtx.fillStyle = '#0F172A';
+        geoCtx.fillText('⛰️ Kıyıya Paralel Dik Dağlar', 370, 52);
+        geoCtx.fillStyle = '#DCFCE7';
+        geoCtx.fillText('🌧️ Bol Yamaç Yağışı', 300, 395);
+        geoCtx.fillStyle = '#FEF3C7';
+        geoCtx.fillText('🏜️ İç Kesim (Az Yağış)', 605, 395);
+
+      } else {
+        // EGE MODU: Dağlar kıyıya DİK (kuş bakışı / perspektif görünüm)
+        // Sol taraf Ege Denizi
+        geoCtx.fillStyle = '#0284C7';
+        geoCtx.fillRect(0, 0, 210, h);
+        // Sağ taraf Ege Kara / Vadiler (Açık yeşil verimli ovalar)
+        geoCtx.fillStyle = '#86EFAC';
+        geoCtx.fillRect(210, 0, w - 210, h);
+
+        // Girintili çıkıntılı Ege kıyı çizgisi
+        geoCtx.fillStyle = '#0284C7';
+        [105, 225, 345].forEach(vy => {
+          geoCtx.beginPath();
+          geoCtx.ellipse(215, vy, 38, 28, 0, 0, Math.PI * 2);
+          geoCtx.fill();
+        });
+
+        // Kıyıya DİK uzanan 3 paralel dağ sırası (araları geniş vadi)
+        const ridgeYs = [45, 165, 285];
+        ridgeYs.forEach((ry, idx) => {
+          geoCtx.fillStyle = '#92400E';
+          geoCtx.beginPath();
+          geoCtx.moveTo(220, ry + 32);
+          geoCtx.lineTo(280, ry - 12);
+          geoCtx.lineTo(430, ry - 18);
+          geoCtx.lineTo(610, ry - 10);
+          geoCtx.lineTo(740, ry + 32);
+          geoCtx.closePath();
+          geoCtx.fill();
+
+          geoCtx.fillStyle = '#B45309';
+          geoCtx.beginPath();
+          geoCtx.moveTo(220, ry + 32);
+          geoCtx.lineTo(280, ry - 12);
+          geoCtx.lineTo(430, ry - 18);
+          geoCtx.lineTo(430, ry + 32);
+          geoCtx.closePath();
+          geoCtx.fill();
+
+          geoCtx.fillStyle = '#FEF3C7';
+          geoCtx.font = '700 13px Lexend, sans-serif';
+          geoCtx.fillText('⛰️ Dağ Sırası ' + (idx + 1) + ' (Kıyıya Dik)', 330, ry + 20);
+        });
+
+        // Vadilerden iç kesime süzülen oklar ve bulutlar
+        const valleyYs = [110, 230, 355];
+        const moveX = (time * 0.08) % 520;
+        valleyYs.forEach((vy, i) => {
+          const bx = 120 + ((moveX + i * 160) % 580);
+          let activeX = bx;
+          if (geoStep === 1) activeX = 90 + (bx % 120);
+          if (geoStep === 2) activeX = 240 + (bx % 210);
+          if (geoStep === 3) activeX = 460 + (bx % 260);
+
+          drawArrow(geoCtx, activeX - 45, vy, activeX + 10, vy, '#0369A1');
+          drawCloud(geoCtx, activeX + 10, vy - 10, 0.72, '#FFFFFF');
+          // İç kesime kadar hafif yağış
+          if (geoStep === 0 || geoStep === 3) {
+            geoCtx.strokeStyle = '#2563EB';
+            geoCtx.lineWidth = 2;
+            for (let d = 0; d < 4; d++) {
+              geoCtx.beginPath();
+              geoCtx.moveTo(activeX + 15 + d * 10, vy + 8);
+              geoCtx.lineTo(activeX + 12 + d * 10, vy + 20);
+              geoCtx.stroke();
+            }
+          }
+        });
+
+        // Etiketler
+        geoCtx.fillStyle = '#FFFFFF';
+        geoCtx.font = '700 17px Lexend, sans-serif';
+        geoCtx.fillText('EGE DENİZİ', 34, 48);
+        geoCtx.fillStyle = '#065F46';
+        geoCtx.font = '700 15px Lexend, sans-serif';
+        geoCtx.fillText('⬅ Vadiden İç Kesime Nem Geçişi ➡', 465, 396);
+      }
+    }
+
+    /* --- ANİMASYON 2: SU DÖNGÜSÜ --- */
+    const waterCanvas = document.getElementById('canvas-water');
+    const waterCtx = waterCanvas.getContext('2d');
+    let waterTemp = 22;
+
+    const vapors = Array.from({ length: 18 }, (_, i) => ({
+      x: 70 + Math.random() * 250,
+      y: 230 + Math.random() * 110,
+      speed: 0.7 + Math.random() * 0.9
+    }));
+    const precip = Array.from({ length: 48 }, () => ({
+      x: 420 + Math.random() * 260,
+      y: 110 + Math.random() * 200,
+      vy: 2.5 + Math.random() * 2.5
+    }));
+
+    document.getElementById('water-temp-slider').addEventListener('input', (e) => {
+      waterTemp = Number(e.target.value);
+      document.getElementById('water-temp-val').textContent = waterTemp + '°C';
+      const badge = document.getElementById('water-state-badge');
+      const info = document.getElementById('water-info-text');
+      if (waterTemp <= 0) {
+        badge.textContent = '❄️ Kar Yağıyor (0°C ve altı)';
+        info.textContent = 'Sıcaklık 0°C ve altına düştü! Buharlaşma çok yavaşladı ve bulutlardaki su damlacıkları donarak kar tanesi olarak yağıyor.';
+      } else if (waterTemp < 15) {
+        badge.textContent = '🌧️ Serin Hava & Hafif Yağmur';
+        info.textContent = 'Hava serin olduğu için buharlaşma yavaş gerçekleşir, yoğuşan bulutlar hafif yağmur bırakır.';
+      } else {
+        badge.textContent = '☀️ Hızlı Buharlaşma & Yağmur';
+        info.textContent = 'Sıcaklık arttıkça Güneş suyu daha hızlı buharlaştırır! Yükselen su buharı yoğun bulutlar oluşturur ve yağmur olarak geri döner.';
+      }
+    });
+
+    document.getElementById('water-speak').addEventListener('click', () => {
+      speakTR(document.getElementById('water-info-text').textContent, 0.9);
+    });
+
+    function renderWaterScene(time) {
+      const w = waterCanvas.width, h = waterCanvas.height;
+      const isCold = waterTemp <= 0;
+      const evapFactor = Math.max(0.25, (waterTemp + 8) / 26);
+
+      // Gökyüzü
+      const grad = waterCtx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, isCold ? '#CBD5E1' : '#7DD3FC');
+      grad.addColorStop(1, '#F0F9FF');
+      waterCtx.fillStyle = grad;
+      waterCtx.fillRect(0, 0, w, h);
+
+      // Güneş
+      waterCtx.save();
+      waterCtx.translate(105, 80);
+      waterCtx.fillStyle = isCold ? '#FDE68A' : '#FACC15';
+      waterCtx.beginPath();
+      waterCtx.arc(0, 0, 34, 0, Math.PI * 2);
+      waterCtx.fill();
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 + time * 0.001;
+        waterCtx.strokeStyle = '#F59E0B';
+        waterCtx.lineWidth = 3;
+        waterCtx.beginPath();
+        waterCtx.moveTo(Math.cos(a) * 42, Math.sin(a) * 42);
+        waterCtx.lineTo(Math.cos(a) * 56, Math.sin(a) * 56);
+        waterCtx.stroke();
+      }
+      waterCtx.restore();
+
+      // Deniz / Göl (Sol)
+      waterCtx.fillStyle = isCold ? '#38BDF8' : '#0284C7';
+      waterCtx.fillRect(0, 330, 410, 90);
+
+      // Kara ve Dağ (Sağ)
+      waterCtx.fillStyle = isCold ? '#E2E8F0' : '#22C55E';
+      waterCtx.beginPath();
+      waterCtx.moveTo(380, 420);
+      waterCtx.lineTo(410, 330);
+      waterCtx.lineTo(590, 220);
+      waterCtx.lineTo(740, 155);
+      waterCtx.lineTo(820, 240);
+      waterCtx.lineTo(820, 420);
+      waterCtx.closePath();
+      waterCtx.fill();
+
+      // Dağdan denize dönen dere (Yüzeysel Akış)
+      waterCtx.strokeStyle = '#0EA5E9';
+      waterCtx.lineWidth = 10;
+      waterCtx.beginPath();
+      waterCtx.moveTo(640, 215);
+      waterCtx.quadraticCurveTo(510, 290, 395, 345);
+      waterCtx.stroke();
+
+      // Buharlaşma parçacıkları
+      waterCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+      waterCtx.lineWidth = 3;
+      vapors.forEach(v => {
+        v.y -= v.speed * evapFactor;
+        if (v.y < 115) {
+          v.y = 328;
+          v.x = 65 + Math.random() * 270;
+        }
+        waterCtx.beginPath();
+        waterCtx.moveTo(v.x, v.y);
+        waterCtx.quadraticCurveTo(v.x + 8, v.y - 10, v.x, v.y - 20);
+        waterCtx.stroke();
+      });
+
+      // Bulutlar (Yoğuşma)
+      const cloudDrift = Math.sin(time * 0.0012) * 14;
+      drawCloud(waterCtx, 220 + cloudDrift, 90, 1.0, '#FFFFFF');
+      drawCloud(waterCtx, 470 + cloudDrift, 82, 1.35, '#64748B');
+      drawCloud(waterCtx, 585 - cloudDrift * 0.6, 95, 1.2, '#475569');
+
+      // Yağış (Yağmur veya Kar)
+      precip.forEach(p => {
+        p.y += isCold ? p.vy * 0.45 : p.vy * 1.45;
+        if (isCold) p.x += Math.sin(time * 0.004 + p.y * 0.05) * 0.7;
+        if (p.y > 315) {
+          p.y = 105 + Math.random() * 25;
+          p.x = 445 + Math.random() * 235;
+        }
+        if (isCold) {
+          waterCtx.fillStyle = '#FFFFFF';
+          waterCtx.beginPath();
+          waterCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          waterCtx.fill();
+        } else {
+          waterCtx.strokeStyle = '#1D4ED8';
+          waterCtx.lineWidth = 2.5;
+          waterCtx.beginPath();
+          waterCtx.moveTo(p.x, p.y);
+          waterCtx.lineTo(p.x - 2, p.y + 12);
+          waterCtx.stroke();
+        }
+      });
+
+      // Etiketler
+      waterCtx.fillStyle = '#0F172A';
+      waterCtx.font = '700 15px Lexend, sans-serif';
+      waterCtx.fillText('1. Buharlaşma ↑', 145, 295);
+      waterCtx.fillText('2. Yoğuşma (Bulut)', 350, 52);
+      waterCtx.fillText(isCold ? '3. Yağış (Kar) ↓' : '3. Yağış (Yağmur) ↓', 520, 175);
+      waterCtx.fillStyle = '#FFFFFF';
+      waterCtx.fillText('4. Geri Dönüş (Dere)', 440, 385);
+    }
+
+    /* --- ANİMASYON 3: MATEMATİK KESİRLER --- */
+    const fracCanvas = document.getElementById('canvas-frac');
+    const fracCtx = fracCanvas.getContext('2d');
+    let fracMode = 'pizza'; // 'pizza' | 'choco'
+    let fracNum = 3;
+    let fracDen = 4;
+    let fracMission = null;
+
+    const denNames = {
+      2: 'İkide', 3: 'Üçte', 4: 'Dörtte', 5: 'Beşte', 6: 'Altıda',
+      7: 'Yedide', 8: 'Sekizde', 9: 'Dokuzda', 10: 'Onda', 11: 'On birde', 12: 'On ikide'
+    };
+    const numNames = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz', 'on', 'on bir', 'on iki'];
+
+    function getTurkishFractionText(n, d) {
+      if (n === 0) return 'Sıfır (Hiç seçilmedi)';
+      if (n === d) return `${denNames[d]} ${numNames[n]} (1 Tam)`;
+      return `${denNames[d]} ${numNames[n]}`;
+    }
+
+    function renderFractionCanvas() {
+      const w = fracCanvas.width, h = fracCanvas.height;
+      fracCtx.clearRect(0, 0, w, h);
+
+      document.getElementById('frac-num-val').textContent = fracNum;
+      document.getElementById('frac-den-val').textContent = fracDen;
+      document.getElementById('frac-turkish-read').textContent = getTurkishFractionText(fracNum, fracDen);
+
+      if (fracMode === 'pizza') {
+        const cx = w / 2, cy = h / 2, r = 122;
+        for (let i = 0; i < fracDen; i++) {
+          const start = -Math.PI / 2 + (i / fracDen) * Math.PI * 2;
+          const end = -Math.PI / 2 + ((i + 1) / fracDen) * Math.PI * 2;
+          const filled = i < fracNum;
+
+          // Pizza kabuğu
+          fracCtx.beginPath();
+          fracCtx.moveTo(cx, cy);
+          fracCtx.arc(cx, cy, r, start, end);
+          fracCtx.closePath();
+          fracCtx.fillStyle = filled ? '#F59E0B' : '#E2E8F0';
+          fracCtx.fill();
+
+          // İç peynir dolgu
+          fracCtx.beginPath();
+          fracCtx.moveTo(cx, cy);
+          fracCtx.arc(cx, cy, r - 12, start, end);
+          fracCtx.closePath();
+          fracCtx.fillStyle = filled ? '#FDE047' : '#F8FAFC';
+          fracCtx.fill();
+
+          // Sucuk / domates detayı
+          if (filled) {
+            const mid = (start + end) / 2;
+            fracCtx.fillStyle = '#DC2626';
+            fracCtx.beginPath();
+            fracCtx.arc(cx + Math.cos(mid) * 62, cy + Math.sin(mid) * 62, 10, 0, Math.PI * 2);
+            fracCtx.fill();
+          }
+
+          fracCtx.strokeStyle = '#78350F';
+          fracCtx.lineWidth = 3;
+          fracCtx.beginPath();
+          fracCtx.moveTo(cx, cy);
+          fracCtx.arc(cx, cy, r, start, end);
+          fracCtx.closePath();
+          fracCtx.stroke();
+        }
+      } else {
+        // Çikolata Barı
+        const padX = 24, barW = w - padX * 2, barH = 120, topY = (h - barH) / 2;
+        const cellW = barW / fracDen;
+        for (let i = 0; i < fracDen; i++) {
+          const filled = i < fracNum;
+          const x = padX + i * cellW;
+          fracCtx.fillStyle = filled ? '#78350F' : '#F1F5F9';
+          fracCtx.fillRect(x, topY, cellW, barH);
+          if (filled) {
+            fracCtx.fillStyle = '#92400E';
+            fracCtx.fillRect(x + 5, topY + 8, Math.max(4, cellW - 10), barH - 16);
+          }
+          fracCtx.strokeStyle = '#451A03';
+          fracCtx.lineWidth = 3;
+          fracCtx.strokeRect(x, topY, cellW, barH);
+        }
+      }
+    }
+
+    fracCanvas.addEventListener('click', () => {
+      fracNum = (fracNum + 1) % (fracDen + 1);
+      playCorrectSound();
+      renderFractionCanvas();
+    });
+
+    document.getElementById('pay-plus').addEventListener('click', () => {
+      if (fracNum < fracDen) { fracNum++; renderFractionCanvas(); }
+    });
+    document.getElementById('pay-minus').addEventListener('click', () => {
+      if (fracNum > 0) { fracNum--; renderFractionCanvas(); }
+    });
+    document.getElementById('payda-plus').addEventListener('click', () => {
+      if (fracDen < 12) { fracDen++; renderFractionCanvas(); }
+    });
+    document.getElementById('payda-minus').addEventListener('click', () => {
+      if (fracDen > 2) {
+        fracDen--;
+        if (fracNum > fracDen) fracNum = fracDen;
+        renderFractionCanvas();
+      }
+    });
+
+    document.getElementById('frac-mode-pizza').addEventListener('click', () => {
+      fracMode = 'pizza';
+      document.getElementById('frac-mode-pizza').className = 'btn';
+      document.getElementById('frac-mode-choco').className = 'btn btn-secondary';
+      renderFractionCanvas();
+    });
+    document.getElementById('frac-mode-choco').addEventListener('click', () => {
+      fracMode = 'choco';
+      document.getElementById('frac-mode-choco').className = 'btn';
+      document.getElementById('frac-mode-pizza').className = 'btn btn-secondary';
+      renderFractionCanvas();
+    });
+    document.getElementById('frac-speak').addEventListener('click', () => {
+      speakTR(getTurkishFractionText(fracNum, fracDen));
+    });
+
+    function startFractionMission() {
+      const targetDen = [3, 4, 5, 6, 8][Math.floor(Math.random() * 5)];
+      const targetNum = 1 + Math.floor(Math.random() * (targetDen - 1));
+      fracMission = { num: targetNum, den: targetDen };
+      fracDen = targetDen;
+      fracNum = 0;
+      renderFractionCanvas();
+      const box = document.getElementById('frac-mission-box');
+      box.classList.add('visible');
+      const txt = `🎯 Görev: "${getTurkishFractionText(targetNum, targetDen)}" (${targetNum}/${targetDen}) kesrini oluştur!`;
+      document.getElementById('frac-mission-text').textContent = txt;
+      speakTR(getTurkishFractionText(targetNum, targetDen) + ' kesrini oluştur.');
+    }
+
+    document.getElementById('frac-mission-btn').addEventListener('click', startFractionMission);
+    document.getElementById('frac-close-mission').addEventListener('click', () => {
+      fracMission = null;
+      document.getElementById('frac-mission-box').classList.remove('visible');
+    });
+    document.getElementById('frac-check-btn').addEventListener('click', () => {
+      if (!fracMission) return;
+      if (fracNum * fracMission.den === fracMission.num * fracDen) {
+        playWinSound();
+        launchConfetti();
+        addStar(1);
+        document.getElementById('frac-mission-text').textContent = '🎉 Harika! Doğru kesri oluşturdun! (+1 Yıldız)';
+        speakTR('Harika! Doğru kesri oluşturdun.');
+        setTimeout(startFractionMission, 2200);
+      } else {
+        playWrongSound();
+        document.getElementById('frac-mission-text').textContent = `🤔 Şu an ${fracNum}/${fracDen} oldu. Hedefimiz: ${fracMission.num}/${fracMission.den}`;
+      }
+    });
+    renderFractionCanvas();
+
+    /* --- ANİMASYON 4: FOTOSENTEZ --- */
+    const photoCanvas = document.getElementById('canvas-photo');
+    const photoCtx = photoCanvas.getContext('2d');
+    let photoIsDay = true;
+
+    document.getElementById('photo-day-btn').addEventListener('click', () => {
+      photoIsDay = true;
+      document.getElementById('photo-day-btn').className = 'btn';
+      document.getElementById('photo-night-btn').className = 'btn btn-secondary';
+      document.getElementById('photo-info-text').textContent =
+        'Gündüz güneş ışığı altında bitki; kökleriyle su (H₂O), yapraklarıyla karbondioksit (CO₂) alır. Fotosentez yaparak kendi besinini üretir ve havaya oksijen (O₂) verir.';
+    });
+
+    document.getElementById('photo-night-btn').addEventListener('click', () => {
+      photoIsDay = false;
+      document.getElementById('photo-night-btn').className = 'btn';
+      document.getElementById('photo-day-btn').className = 'btn btn-secondary';
+      document.getElementById('photo-info-text').textContent =
+        'Gece güneş ışığı olmadığı için fotosentez durur. Bitkiler fotosentez yapabilmek için mutlaka ışık enerjisine ihtiyaç duyar.';
+    });
+
+    document.getElementById('photo-speak').addEventListener('click', () => {
+      speakTR(document.getElementById('photo-info-text').textContent, 0.9);
+    });
+
+    function renderPhotoScene(time) {
+      const w = photoCanvas.width, h = photoCanvas.height;
+      // Gökyüzü
+      photoCtx.fillStyle = photoIsDay ? '#BAE6FD' : '#0F172A';
+      photoCtx.fillRect(0, 0, w, 315);
+
+      // Toprak
+      photoCtx.fillStyle = '#78350F';
+      photoCtx.fillRect(0, 315, w, h - 315);
+
+      // Güneş veya Ay
+      if (photoIsDay) {
+        photoCtx.fillStyle = '#FACC15';
+        photoCtx.beginPath();
+        photoCtx.arc(110, 80, 40, 0, Math.PI * 2);
+        photoCtx.fill();
+
+        // Güneş ışınları yaprağa doğru
+        photoCtx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+        photoCtx.lineWidth = 4;
+        photoCtx.setLineDash([12, 10]);
+        photoCtx.lineDashOffset = -time * 0.04;
+        for (let i = 0; i < 3; i++) {
+          photoCtx.beginPath();
+          photoCtx.moveTo(145, 95 + i * 16);
+          photoCtx.lineTo(355, 165 + i * 24);
+          photoCtx.stroke();
+        }
+        photoCtx.setLineDash([]);
+      } else {
+        // Ay ve Yıldızlar
+        photoCtx.fillStyle = '#F8FAFC';
+        photoCtx.beginPath();
+        photoCtx.arc(110, 80, 30, 0, Math.PI * 2);
+        photoCtx.fill();
+        photoCtx.fillStyle = '#0F172A';
+        photoCtx.beginPath();
+        photoCtx.arc(124, 72, 26, 0, Math.PI * 2);
+        photoCtx.fill();
+        photoCtx.fillStyle = '#FDE047';
+        [[250, 50], [600, 65], [720, 95], [480, 40], [320, 90]].forEach(([sx, sy]) => {
+          photoCtx.beginPath();
+          photoCtx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+          photoCtx.fill();
+        });
+      }
+
+      // Kökler
+      photoCtx.strokeStyle = '#D97706';
+      photoCtx.lineWidth = 5;
+      [[410, 315, 360, 375], [410, 315, 410, 390], [410, 315, 460, 375]].forEach(([x1, y1, x2, y2]) => {
+        photoCtx.beginPath();
+        photoCtx.moveTo(x1, y1);
+        photoCtx.lineTo(x2, y2);
+        photoCtx.stroke();
+      });
+
+      // Gövde
+      photoCtx.strokeStyle = '#15803D';
+      photoCtx.lineWidth = 14;
+      photoCtx.beginPath();
+      photoCtx.moveTo(410, 320);
+      photoCtx.lineTo(410, 140);
+      photoCtx.stroke();
+
+      // Yapraklar
+      function drawLeaf(cx, cy, rx, ry, rot) {
+        photoCtx.save();
+        photoCtx.translate(cx, cy);
+        photoCtx.rotate(rot);
+        photoCtx.fillStyle = photoIsDay ? '#22C55E' : '#166534';
+        photoCtx.beginPath();
+        photoCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        photoCtx.fill();
+        photoCtx.restore();
+      }
+      drawLeaf(355, 225, 58, 24, -0.35);
+      drawLeaf(465, 200, 58, 24, 0.35);
+      drawLeaf(365, 155, 48, 20, -0.5);
+      drawLeaf(455, 145, 48, 20, 0.5);
+
+      // Çiçek başı
+      photoCtx.fillStyle = '#F59E0B';
+      photoCtx.beginPath();
+      photoCtx.arc(410, 125, 22, 0, Math.PI * 2);
+      photoCtx.fill();
+
+      // Hareketli Moleküller (Sadece Gündüz aktif)
+      if (photoIsDay) {
+        const p = (time * 0.00055) % 1;
+
+        // Kökten yükselen Su (H2O)
+        for (let i = 0; i < 3; i++) {
+          const wp = (p + i / 3) % 1;
+          const wy = 380 - wp * 190;
+          photoCtx.fillStyle = '#38BDF8';
+          photoCtx.beginPath();
+          photoCtx.arc(410, wy, 9, 0, Math.PI * 2);
+          photoCtx.fill();
+        }
+
+        // Giren CO2 (Soldan yaprağa)
+        for (let i = 0; i < 2; i++) {
+          const cp = (p + i * 0.5) % 1;
+          const cx = 190 + cp * 155;
+          const cy = 240;
+          photoCtx.fillStyle = '#64748B';
+          photoCtx.beginPath();
+          photoCtx.arc(cx, cy, 16, 0, Math.PI * 2);
+          photoCtx.fill();
+          photoCtx.fillStyle = '#FFF';
+          photoCtx.font = '700 12px Lexend, sans-serif';
+          photoCtx.fillText('CO₂', cx - 12, cy + 4);
+        }
+
+        // Çıkan O2 (Sağ yapraktan havaya)
+        for (let i = 0; i < 3; i++) {
+          const op = (p + i / 3) % 1;
+          const ox = 505 + op * 140;
+          const oy = 185 - op * 95;
+          photoCtx.fillStyle = '#0EA5E9';
+          photoCtx.beginPath();
+          photoCtx.arc(ox, oy, 16, 0, Math.PI * 2);
+          photoCtx.fill();
+          photoCtx.fillStyle = '#FFF';
+          photoCtx.font = '700 13px Lexend, sans-serif';
+          photoCtx.fillText('O₂', ox - 9, oy + 5);
+        }
+
+        // Altın Besin (Glikoz) parıltısı
+        photoCtx.fillStyle = '#FEF08A';
+        photoCtx.font = '700 15px Lexend, sans-serif';
+        photoCtx.fillText('⚡ Işık Enerjisi', 175, 95);
+        photoCtx.fillStyle = '#0F172A';
+        photoCtx.fillText('⬅ CO₂ Girer', 180, 280);
+        photoCtx.fillText('O₂ (Oksijen) Çıkar ➡', 560, 140);
+        photoCtx.fillStyle = '#FEF08A';
+        photoCtx.fillText('💧 Kökten Su (H₂O) Alınır', 475, 368);
+        photoCtx.fillStyle = '#166534';
+        photoCtx.fillText('🍯 Yaprakta Besin Üretilir', 540, 250);
+      } else {
+        photoCtx.fillStyle = '#F8FAFC';
+        photoCtx.font = '700 18px Lexend, sans-serif';
+        photoCtx.fillText('🌙 Işık Yok → Fotosentez Durdu', 270, 58);
+      }
+    }
+
+    /* --- ANİMASYON 5: DÜNYA'NIN DÖNÜŞÜ --- */
+    const earthCanvas = document.getElementById('canvas-earth');
+    const earthCtx = earthCanvas.getContext('2d');
+    let earthAngle = 0; // radyan
+    let earthSpeed = 1.5;
+
+    document.getElementById('earth-speed').addEventListener('input', (e) => {
+      earthSpeed = Number(e.target.value);
+    });
+    document.getElementById('earth-speak').addEventListener('click', () => {
+      speakTR('Dünya kendi ekseni etrafında batıdan doğuya doğru 24 saatte bir tam tur döner. Güneşe bakan tarafta gündüz, diğer tarafta gece yaşanır.', 0.9);
+    });
+
+    function renderEarthScene() {
+      const w = earthCanvas.width, h = earthCanvas.height;
+      // Uzay Arka Planı
+      earthCtx.fillStyle = '#0B1120';
+      earthCtx.fillRect(0, 0, w, h);
+
+      // Yıldızlar
+      earthCtx.fillStyle = 'rgba(255,255,255,0.75)';
+      for (let i = 0; i < 42; i++) {
+        const sx = (i * 97) % w;
+        const sy = (i * 53) % h;
+        earthCtx.fillRect(sx, sy, 2, 2);
+      }
+
+      // Sol tarafta Güneş
+      const sunGrad = earthCtx.createRadialGradient(85, h / 2, 20, 85, h / 2, 130);
+      sunGrad.addColorStop(0, '#FEF08A');
+      sunGrad.addColorStop(0.5, '#F59E0B');
+      sunGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      earthCtx.fillStyle = sunGrad;
+      earthCtx.beginPath();
+      earthCtx.arc(85, h / 2, 130, 0, Math.PI * 2);
+      earthCtx.fill();
+
+      // Güneş Işınları
+      earthCtx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+      earthCtx.lineWidth = 3;
+      for (let y = 110; y <= 310; y += 50) {
+        drawArrow(earthCtx, 185, y, 330, y, 'rgba(253, 224, 71, 0.55)');
+      }
+
+      // Dünya (Sağ merkez)
+      const cx = 540, cy = h / 2, r = 118;
+      earthAngle = (earthAngle + 0.012 * earthSpeed) % (Math.PI * 2);
+
+      // Okyanus
+      earthCtx.save();
+      earthCtx.beginPath();
+      earthCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      earthCtx.clip();
+
+      earthCtx.fillStyle = '#0284C7';
+      earthCtx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+      // Dönmekte olan kıtalar (basit yeşil siluetler)
+      earthCtx.fillStyle = '#22C55E';
+      for (let k = -1; k <= 1; k++) {
+        const offsetX = Math.sin(earthAngle + k * 2.1) * r;
+        const visible = Math.cos(earthAngle + k * 2.1) > -0.25;
+        if (visible) {
+          earthCtx.beginPath();
+          earthCtx.ellipse(cx + offsetX, cy - 25 + k * 35, 38, 26, 0.3, 0, Math.PI * 2);
+          earthCtx.fill();
+        }
+      }
+
+      // Türkiye İşaretçisi (Kendi yörüngesinde dönüyor)
+      const trX = cx + Math.cos(earthAngle) * (r * 0.72);
+      const trY = cy - 28;
+      const trFront = Math.sin(earthAngle) >= -0.15;
+
+      // Gece Gölgesi (Dünya'nın sağ yarısı karanlık)
+      earthCtx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      earthCtx.fillRect(cx, cy - r, r, r * 2);
+
+      if (trFront) {
+        earthCtx.fillStyle = '#EF4444';
+        earthCtx.beginPath();
+        earthCtx.arc(trX, trY, 9, 0, Math.PI * 2);
+        earthCtx.fill();
+        earthCtx.strokeStyle = '#FFFFFF';
+        earthCtx.lineWidth = 2.5;
+        earthCtx.stroke();
+
+        earthCtx.fillStyle = '#FFFFFF';
+        earthCtx.font = '700 13px Lexend, sans-serif';
+        earthCtx.fillText('🇹🇷 TR', trX - 18, trY - 14);
+      }
+      earthCtx.restore();
+
+      // Dünya Dış Çerçeve ve Eksen Çizgisi
+      earthCtx.strokeStyle = '#38BDF8';
+      earthCtx.lineWidth = 3;
+      earthCtx.beginPath();
+      earthCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      earthCtx.stroke();
+
+      // Etiketler
+      earthCtx.fillStyle = '#FEF08A';
+      earthCtx.font = '700 16px Lexend, sans-serif';
+      earthCtx.fillText('☀️ GÜNEŞ', 48, 390);
+      earthCtx.fillStyle = '#BAE6FD';
+      earthCtx.fillText('☀️ GÜNDÜZ', cx - 108, 54);
+      earthCtx.fillStyle = '#94A3B8';
+      earthCtx.fillText('🌙 GECE', cx + 32, 54);
+
+      // Türkiye anlık durumu
+      const cosA = Math.cos(earthAngle);
+      const sinA = Math.sin(earthAngle);
+      let statusTxt = '☀️ Gündüz';
+      if (cosA < -0.25) statusTxt = '☀️ Gündüz';
+      else if (cosA > 0.25) statusTxt = '🌙 Gece';
+      else statusTxt = sinA > 0 ? '🌇 Akşam (Gün Batımı)' : '🌅 Sabah (Gün Doğumu)';
+      document.getElementById('earth-turkey-status').textContent = "🇹🇷 Türkiye'de şu an: " + statusTxt;
+    }
+
+    /* ============================================================
+       ANA ANİMASYON DÖNGÜSÜ
+    ============================================================ */
+    function masterLoop(time) {
+      if (state.activeTab === 'tab-anim') {
+        if (state.activeAnimScene === 'scene-geo') renderGeoScene(time);
+        else if (state.activeAnimScene === 'scene-water') renderWaterScene(time);
+        else if (state.activeAnimScene === 'scene-photo') renderPhotoScene(time);
+        else if (state.activeAnimScene === 'scene-earth') renderEarthScene();
+      }
+      requestAnimationFrame(masterLoop);
+    }
+    requestAnimationFrame(masterLoop);
+  </script>
 </body>
 </html>
