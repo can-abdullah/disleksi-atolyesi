@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disleksi Öğrenme Atölyesi</title>
+    
+    <!-- Google Fonts: Disleksi dostu, Türkçe karakter destekli Lexend ve Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lexend', 'Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        ink: '#1E293B',
+                        coral: {
+                            light: '#FFE4E1',
+                            DEFAULT: '#F28B82',
+                            dark: '#D9534F'
+                        },
+                        sage: {
+                            light: '#E6F4EA',
+                            DEFAULT: '#81C995',
+                            dark: '#34A853'
+                        },
+                        skysoft: {
+                            light: '#E8F0FE',
+                            DEFAULT: '#7BAAF7',
+                            dark: '#4285F4'
+                        },
+                        butter: {
+                            light: '#FEF7E0',
+                            DEFAULT: '#FDD663',
+                            dark: '#F9AB00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Temel Disleksi Dostu Değişkenler */
+        :root {
+            --bg-theme: #FDFBF7;
+            --font-scale: 1;
+            --letter-space: 0.02em;
+            --word-space: 0.08em;
+        }
+
+        body {
+            background-color: var(--bg-theme);
+            color: #1E293B;
+            font-family: 'Lexend', 'Nunito', sans-serif;
+            letter-spacing: var(--letter-space);
+            word-spacing: var(--word-space);
+            transition: background-color 0.4s ease, letter-spacing 0.3s ease;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .scalable-text {
+            font-size: calc(1rem * var(--font-scale));
+            line-height: 1.8;
+        }
+
+        .wide-spacing {
+            --letter-space: 0.1em;
+            --word-space: 0.25em;
+        }
+
+        /* Arka Plan Süzülen Yumuşak Geometrik Şekiller */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(6deg); }
+        }
+        @keyframes floatSlowReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(15px) rotate(-6deg); }
+        }
+        .bg-shape-1 { animation: floatSlow 9s ease-in-out infinite; }
+        .bg-shape-2 { animation: floatSlowReverse 11s ease-in-out infinite; }
+        .bg-shape-3 { animation: floatSlow 13s ease-in-out infinite; }
+
+        /* Etkileşim Animasyonları */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+
+        @keyframes popBounce {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.18); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes starPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35) rotate(12deg); }
+            100% { transform: scale(1); }
+        }
+        .animate-star {
+            animation: starPulse 0.5s ease-out;
+        }
+
+        /* Konfeti / Yıldız Parçacıkları */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 1.5rem;
+            animation: confettiFall 1.2s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); }
+        }
+
+        /* Okuma Cetveli (Reading Ruler) */
+        .reading-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .reading-mask-top, .reading-mask-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            background: rgba(30, 41, 59, 0.14);
+            backdrop-filter: blur(1px);
+            pointer-events: none;
+            transition: height 0.08s linear, top 0.08s linear;
+            z-index: 10;
+        }
+        .reading-ruler-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            border-top: 2px solid rgba(66, 133, 244, 0.5);
+            border-bottom: 2px solid rgba(66, 133, 244, 0.5);
+            background: rgba(253, 214, 99, 0.14);
+            pointer-events: none;
+            transition: top 0.08s linear;
+            z-index: 11;
+        }
+
+        /* Hece Renklendirme */
+        .syl-a { color: #1D4ED8; } /* Yumuşak koyu mavi */
+        .syl-b { color: #C2410C; } /* Yumuşak sıcak mercan/kiremit */
+
+        /* Çizim Tahtası */
+        #drawingCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Arka Plan Süzülen Yumuşak Şekiller -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10 opacity-40">
+        <div class="bg-shape-1 absolute top-20 left-10 w-32 h-32 rounded-full bg-butter-light border-2 border-butter/40"></div>
+        <div class="bg-shape-2 absolute top-1/2 right-8 w-40 h-40 rounded-3xl bg-skysoft-light border-2 border-skysoft/40 rotate-12"></div>
+        <div class="bg-shape-3 absolute bottom-16 left-1/4 w-28 h-28 rounded-full bg-sage-light border-2 border-sage/40"></div>
+    </div>
+
+    <!-- ÜST ERİŞİLEBİLİRLİK VE GÖRÜNÜM AYARLARI ÇUBUĞU -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Logo / Başlık -->
+            <button onclick="switchModule('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-skysoft to-sage flex items-center justify-center text-white text-xl shadow-sm group-hover:scale-105 transition">
+                    🦉
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-ink leading-tight">Disleksi Öğrenme Atölyesi</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Eğlenceli ve Odaklı Çalışma Alanı</p>
+                </div>
+            </button>
+
+            <!-- Görünüm Ayarları (Erişilebilirlik) -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                
+                <!-- Arka Plan Rengi Seçici -->
+                <div class="flex items-center gap-1.5 bg-slate-100/80 px-2.5 py-1.5 rounded-2xl border border-slate-200" title="Arka Plan Rengi">
+                    <span class="text-xs font-medium text-slate-500 hidden md:inline mr-1">Zemin:</span>
+                    <button onclick="setThemeBg('#FDFBF7', this)" class="bg-btn w-6 h-6 rounded-full bg-[#FDFBF7] border-2 border-skysoft-dark shadow-sm transition hover:scale-110" title="Sıcak Krem"></button>
+                    <button onclick="setThemeBg('#FEF9E7', this)" class="bg-btn w-6 h-6 rounded-full bg-[#FEF9E7] border-2 border-slate-300 shadow-sm transition hover:scale-110" title="Pastel Sarı"></button>
+                    <button onclick="setThemeBg('#EFF6FF', this)" class="bg-btn w-6 h-6 rounded-full bg-[#EFF6FF] border-2 border-slate-300 shadow-sm transition hover:scale-110" title="Pastel Mavi"></button>
+                    <button onclick="setThemeBg('#F0FDF4', this)" class="bg-btn w-6 h-6 rounded-full bg-[#F0FDF4] border-2 border-slate-300 shadow-sm transition hover:scale-110" title="Pastel Yeşil"></button>
+                </div>
+
+                <!-- Yazı Boyutu & Harf Aralığı -->
+                <div class="flex items-center gap-1 bg-slate-100/80 px-2 py-1 rounded-2xl border border-slate-200">
+                    <button onclick="changeFontSize(-0.1)" class="px-2 py-1 text-xs sm:text-sm font-bold text-ink hover:bg-white rounded-xl transition" title="Yazıyı Küçült">A-</button>
+                    <button onclick="changeFontSize(0.1)" class="px-2 py-1 text-xs sm:text-sm font-bold text-ink hover:bg-white rounded-xl transition" title="Yazıyı Büyült">A+</button>
+                    <div class="w-px h-4 bg-slate-300 mx-0.5"></div>
+                    <button id="spacingBtn" onclick="toggleSpacing()" class="px-2.5 py-1 text-xs font-semibold text-ink hover:bg-white rounded-xl transition" title="Harf Aralığını Aç/Kapat">
+                        Aralık: Normal
+                    </button>
+                </div>
+
+                <!-- Ses Efektleri & Sesli Okuma -->
+                <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-sage-light text-sage-dark border border-sage/40 text-xs sm:text-sm font-semibold hover:brightness-95 transition">
+                    <span id="soundIcon">🔊</span>
+                    <span class="hidden sm:inline" id="soundLabel">Ses Açık</span>
+                </button>
+
+                <!-- Yıldız Kutusu -->
+                <div id="starBox" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-butter-light border-2 border-butter text-amber-800 font-bold shadow-sm">
+                    <span id="starIcon" class="text-lg">⭐</span>
+                    <span id="starCount" class="text-sm sm:text-base">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modül Sekmeleri -->
+        <nav class="max-w-6xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 flex items-center gap-2 overflow-x-auto">
+            <button onclick="switchModule('home')" data-tab="home" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-ink text-white shadow-sm">
+                🏠 Ana Sayfa
+            </button>
+            <button onclick="switchModule('letterHunt')" data-tab="letterHunt" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-coral-light text-ink border border-slate-200">
+                🔍 Harf Avı
+            </button>
+            <button onclick="switchModule('syllables')" data-tab="syllables" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-butter-light text-ink border border-slate-200">
+                🧩 Hece Atölyesi
+            </button>
+            <button onclick="switchModule('reading')" data-tab="reading" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-skysoft-light text-ink border border-slate-200">
+                📖 Odaklı Okuma
+            </button>
+            <button onclick="switchModule('drawing')" data-tab="drawing" class="nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-sage-light text-ink border border-slate-200">
+                🎨 Çizim Tahtası
+            </button>
+        </nav>
+    </header>
+
+    <!-- BİLDİRİM (TOAST) ALANI -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== 0. ANA SAYFA ==================== -->
+        <section id="module-home" class="module-section space-y-8">
+            <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-10 border-2 border-slate-200/70 shadow-sm text-center space-y-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skysoft-light text-skysoft-dark text-sm font-semibold">
+                    ✨ Disleksi Dostu İnteraktif Eğitim
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-ink">Hoş Geldin! Bugün Hangi Maceraya Başlayalım?</h2>
+                <p class="scalable-text text-slate-600 max-w-2xl mx-auto">
+                    Harfleri keşfet, heceleri birleştir, odak cetveliyle rahatça oku veya çizim tahtasında kendi harflerini çiz. Her doğru adımda yıldız kazan!
+                </p>
+            </div>
+
+            <!-- 4 Modül Kartı -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Kart 1 -->
+                <button onclick="switchModule('letterHunt')" class="group text-left bg-white rounded-3xl p-6 border-2 border-coral/30 hover:border-coral shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-coral-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
+                        🔍
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-xl font-bold text-ink">1. Harf Avı</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            b - d, p - q, m - n ve u - ü gibi birbirine benzeyen harfleri eğlenceli baloncuklar içinde ayırt et!
+                        </p>
+                        <span class="inline-block text-xs font-bold text-coral-dark pt-1">Oyuna Başla →</span>
+                    </div>
+                </button>
+
+                <!-- Kart 2 -->
+                <button onclick="switchModule('syllables')" class="group text-left bg-white rounded-3xl p-6 border-2 border-butter/50 hover:border-butter-dark shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-butter-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
+                        🧩
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-xl font-bold text-ink">2. Hece Atölyesi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Renkli hece bloklarına doğru sırayla tıkla, sesli dinle ve resimli kelimeleri tamamla!
+                        </p>
+                        <span class="inline-block text-xs font-bold text-amber-700 pt-1">Atölyeye Gir →</span>
+                    </div>
+                </button>
+
+                <!-- Kart 3 -->
+                <button onclick="switchModule('reading')" class="group text-left bg-white rounded-3xl p-6 border-2 border-skysoft/40 hover:border-skysoft-dark shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-skysoft-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
+                        📖
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-xl font-bold text-ink">3. Odaklı Okuma & Cetvel</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Satır takip cetveli ve renkli hece vurgusuyla rahatça oku. Öğretmenin kendi metnini de ekleyebilir!
+                        </p>
+                        <span class="inline-block text-xs font-bold text-skysoft-dark pt-1">Okumaya Geç →</span>
+                    </div>
+                </button>
+
+                <!-- Kart 4 -->
+                <button onclick="switchModule('drawing')" class="group text-left bg-white rounded-3xl p-6 border-2 border-sage/40 hover:border-sage-dark shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-start gap-5">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-sage-light flex items-center justify-center text-3xl group-hover:scale-110 transition">
+                        🎨
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-xl font-bold text-ink">4. Harf Çizim Tahtası</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Kesikli harf şablonlarının üzerinden geçerek iz sür veya boş tahtada özgürce çizim yap ve kaydet!
+                        </p>
+                        <span class="inline-block text-xs font-bold text-sage-dark pt-1">Tahtayı Aç →</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 1. HARF AVI MODÜLÜ ==================== -->
+        <section id="module-letterHunt" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200/80 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">🔍 Harf Avı</h2>
+                        <p class="text-sm text-slate-500">Seviyeni seç ve sadece hedef harfi içeren baloncuklara tıkla!</p>
+                    </div>
+                    <!-- Seviye Seçimi -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="initLetterHunt('bd')" data-level="bd" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-coral text-white shadow-sm transition">b / d</button>
+                        <button onclick="initLetterHunt('pq')" data-level="pq" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition">p / q</button>
+                        <button onclick="initLetterHunt('mn')" data-level="mn" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition">m / n</button>
+                        <button onclick="initLetterHunt('uu')" data-level="uu" class="lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition">u / ü</button>
+                    </div>
+                </div>
+
+                <!-- Hedef Gösterge Çubuğu -->
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-coral-light/60 border-2 border-coral/30 rounded-2xl p-4">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm sm:text-base font-semibold text-ink">Bulman gereken harf:</span>
+                        <button onclick="speakText(lhState.target)" class="w-14 h-14 rounded-2xl bg-white border-2 border-coral text-3xl font-extrabold text-coral-dark shadow-sm flex items-center justify-center hover:scale-105 transition" title="Harfi Dinle">
+                            <span id="lhTargetDisplay">b</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-sm font-bold text-ink bg-white px-4 py-2 rounded-xl border border-slate-200">
+                            Bulunan: <span id="lhFoundCount" class="text-sage-dark">0</span> / <span id="lhTotalCount">0</span>
+                        </div>
+                        <button onclick="initLetterHunt(lhState.level)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-sm font-bold text-ink transition">
+                            🔄 Yenile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Harf Baloncukları Izgarası -->
+                <div id="lhGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 pt-2">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <!-- Seviye Tamamlandı Kutlama Alanı -->
+                <div id="lhCompleteBanner" class="hidden bg-sage-light border-2 border-sage rounded-2xl p-5 text-center space-y-3 animate-pop">
+                    <div class="text-4xl">🎉🌟🎉</div>
+                    <h3 class="text-xl font-extrabold text-sage-dark">Harikasın! Tüm hedef harfleri buldun!</h3>
+                    <button onclick="initLetterHunt(lhState.level)" class="px-6 py-2.5 rounded-2xl bg-sage-dark text-white font-bold shadow-sm hover:brightness-105 transition">
+                        Yeni Tur Başlat →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. HECE ATÖLYESİ MODÜLÜ ==================== -->
+        <section id="module-syllables" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-slate-200/80 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">🧩 Hece Atölyesi</h2>
+                        <p class="text-sm text-slate-500">Hecelere doğru sırayla tıklayarak kelimeyi oluştur!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="sylProgress" class="px-3.5 py-1.5 rounded-xl bg-butter-light text-amber-800 font-bold text-sm">1 / 8</span>
+                        <button onclick="nextSyllableWord()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold text-ink transition">
+                            Sonraki Kelime ⏭️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Görsel & Sesli İpucu Alanı -->
+                <div class="flex flex-col items-center justify-center bg-butter-light/40 border-2 border-butter/40 rounded-3xl p-6 space-y-4">
+                    <div id="sylEmoji" class="text-7xl sm:text-8xl drop-shadow-sm transition-transform hover:scale-110 cursor-pointer" onclick="speakCurrentWord()" title="Kelimeyi Dinle">
+                        🐱
+                    </div>
+                    <button onclick="speakCurrentWord()" class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-butter-dark/40 text-amber-800 font-bold text-sm shadow-sm hover:bg-butter-light transition">
+                        🔊 Kelimeyi Dinle
+                    </button>
+
+                    <!-- Oluşturulan Kelime Yuvaları -->
+                    <div id="sylSlots" class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+
+                <!-- Karışık Hece Blokları -->
+                <div class="space-y-2 text-center">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hece Blokları</p>
+                    <div id="sylChoices" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 min-h-[72px]">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+
+                <!-- Kutlama Mesajı -->
+                <div id="sylSuccessBox" class="hidden text-center bg-sage-light border-2 border-sage rounded-2xl p-4 space-y-2 animate-pop">
+                    <p class="text-lg font-extrabold text-sage-dark" id="sylSuccessText">Tebrikler! KE-Dİ</p>
+                    <button onclick="nextSyllableWord()" class="px-6 py-2 rounded-2xl bg-sage-dark text-white font-bold text-sm hover:brightness-105 transition">
+                        Sıradaki Kelime →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ODAKLI OKUMA & CETVEL MODÜLÜ ==================== -->
+        <section id="module-reading" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200/80 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">📖 Odaklı Okuma & Cetvel</h2>
+                        <p class="text-sm text-slate-500">Fareyi hareket ettirerek veya Yukarı/Aşağı ok tuşlarıyla cetveli kaydırabilirsin.</p>
+                    </div>
+                    
+                    <!-- Okuma Araçları -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="rulerToggleBtn" onclick="toggleRuler()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-skysoft text-white shadow-sm transition">
+                            📏 Cetvel: Açık
+                        </button>
+                        <button id="sylColorToggleBtn" onclick="toggleSyllableColoring()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-ink border border-slate-200 hover:bg-skysoft-light transition">
+                            🌈 Hece Renklendirme: Kapalı
+                        </button>
+                        <button onclick="readStoryAloud()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-sage-light text-sage-dark border border-sage/40 hover:brightness-95 transition">
+                            🔊 Metni Dinle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hikaye Seçimi & Öğretmen Özel Metin Alanı -->
+                <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+                    <button onclick="loadStory(0)" data-story="0" class="story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-ink text-white transition">1. Meraklı Sincap</button>
+                    <button onclick="loadStory(1)" data-story="1" class="story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition">2. Bulutların Yolculuğu</button>
+                    <button onclick="loadStory(2)" data-story="2" class="story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition">3. Küçük Deniz Yıldızı</button>
+                    <button onclick="toggleCustomTextPanel()" class="ml-auto px-3.5 py-1.5 rounded-xl text-sm font-bold bg-butter-light text-amber-800 border border-butter hover:brightness-95 transition">
+                        ✏️ Kendi Metnini Ekle
+                    </button>
+                </div>
+
+                <!-- Öğretmen Kendi Metnini Ekleme Paneli -->
+                <div id="customTextPanel" class="hidden bg-butter-light/40 border-2 border-butter/60 rounded-2xl p-4 space-y-3">
+                    <label for="customTextInput" class="block text-sm font-bold text-ink">Öğretmen Notu: Ders metninizi buraya yapıştırın</label>
+                    <textarea id="customTextInput" rows="4" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-skysoft bg-white" placeholder="Örneğin: Küçük kedi bahçede renkli kelebekleri izliyordu..."></textarea>
+                    <div class="flex justify-end gap-2">
+                        <button onclick="toggleCustomTextPanel()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition">Vazgeç</button>
+                        <button onclick="applyCustomText()" class="px-5 py-2 rounded-xl text-sm font-bold bg-skysoft-dark text-white hover:brightness-105 transition">Metni Uygula</button>
+                    </div>
+                </div>
+
+                <!-- Okuma Alanı & Cetvel Maskesi -->
+                <div id="readingArea" class="reading-container rounded-2xl border-2 border-slate-200 bg-cream p-6 sm:p-10 min-h-[280px] select-text">
+                    <div id="maskTop" class="reading-mask-top top-0" style="height: 0px;"></div>
+                    <div id="rulerBar" class="reading-ruler-bar" style="top: 40px; height: 48px;"></div>
+                    <div id="maskBottom" class="reading-mask-bottom bottom-0" style="top: 88px;"></div>
+
+                    <div id="storyContent" class="scalable-text text-lg sm:text-xl leading-loose font-medium text-ink relative z-0 space-y-4">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. HARF ÇİZİM TAHTASI MODÜLÜ ==================== -->
+        <section id="module-drawing" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200/80 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-ink flex items-center gap-2">🎨 Harf Çizim Tahtası</h2>
+                        <p class="text-sm text-slate-500">Kesikli harfin üzerinden geç veya boş tahtada özgürce çiz!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="clearCanvas()" class="px-4 py-2 rounded-xl bg-coral-light text-coral-dark font-bold text-sm hover:brightness-95 transition">
+                            🗑️ Temizle
+                        </button>
+                        <button onclick="downloadCanvas()" class="px-4 py-2 rounded-xl bg-sage-dark text-white font-bold text-sm hover:brightness-105 transition">
+                            💾 Resim İndir (PNG)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Şablon Seçici -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-500 mr-1">Şablon:</span>
+                    <button onclick="setTemplate('b', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-skysoft text-white shadow-sm transition">b</button>
+                    <button onclick="setTemplate('d', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">d</button>
+                    <button onclick="setTemplate('p', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">p</button>
+                    <button onclick="setTemplate('q', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">q</button>
+                    <button onclick="setTemplate('a', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">a</button>
+                    <button onclick="setTemplate('e', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">e</button>
+                    <button onclick="setTemplate('m', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">m</button>
+                    <button onclick="setTemplate('n', this)" class="tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">n</button>
+                    <button onclick="setTemplate('', this)" class="tpl-btn px-3 h-10 rounded-xl font-bold text-sm bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition">Boş Tahta</button>
+                </div>
+
+                <!-- Fırça ve Renk Araçları -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                    <!-- Renkler -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500">Renk:</span>
+                        <button onclick="setBrushColor('#1E293B', this)" class="color-btn w-7 h-7 rounded-full bg-[#1E293B] ring-2 ring-offset-2 ring-skysoft-dark transition"></button>
+                        <button onclick="setBrushColor('#4285F4', this)" class="color-btn w-7 h-7 rounded-full bg-[#4285F4] transition hover:scale-110"></button>
+                        <button onclick="setBrushColor('#D9534F', this)" class="color-btn w-7 h-7 rounded-full bg-[#D9534F] transition hover:scale-110"></button>
+                        <button onclick="setBrushColor('#34A853', this)" class="color-btn w-7 h-7 rounded-full bg-[#34A853] transition hover:scale-110"></button>
+                        <button onclick="setBrushColor('#F9AB00', this)" class="color-btn w-7 h-7 rounded-full bg-[#F9AB00] transition hover:scale-110"></button>
+                        <button onclick="setBrushColor('#9333EA', this)" class="color-btn w-7 h-7 rounded-full bg-[#9333EA] transition hover:scale-110"></button>
+                    </div>
+
+                    <!-- Kalem Tipleri -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setBrushMode('thin', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-slate-100 transition">✏️ İnce</button>
+                        <button onclick="setBrushMode('thick', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white transition">🖌️ Kalın</button>
+                        <button onclick="setBrushMode('highlighter', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-butter-light transition">🖍️ Fosforlu</button>
+                        <button onclick="setBrushMode('eraser', this)" class="tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-coral-light transition">🧼 Silgi</button>
+                    </div>
+                </div>
+
+                <!-- Canvas Alanı -->
+                <div id="canvasWrapper" class="relative w-full h-[360px] sm:h-[420px] rounded-2xl border-2 border-dashed border-slate-300 bg-white overflow-hidden shadow-inner">
+                    <canvas id="drawingCanvas" class="w-full h-full block"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+    <footer class="text-center py-4 text-xs text-slate-400">
+        Disleksi Öğrenme Atölyesi • Sevgi ve sabırla öğrenmek için tasarlandı 💛
+    </footer>
+
+    <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
+    <script>
+        /* ==========================================================================
+           1. GENEL DURUM (STATE), SES EFEKTLERİ VE ERİŞİLEBİLİRLİK
+           ========================================================================== */
+        const appState = {
+            stars: 0,
+            soundEnabled: true,
+            fontScale: 1,
+            wideSpacing: false,
+            activeModule: 'home'
+        };
+
+        // Web Audio API ile yumuşak ses efektleri (Harici ses dosyası gerektirmez)
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playTone(freq, duration = 0.15, type = 'sine', volume = 0.15) {
+            if (!appState.soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) { /* Sessizce devam et */ }
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 0.12, 'sine', 0.15); // C5
+            setTimeout(() => playTone(659.25, 0.14, 'sine', 0.15), 90); // E5
+            setTimeout(() => playTone(783.99, 0.25, 'sine', 0.18), 180); // G5
+        }
+
+        function playSoftErrorSound() {
+            playTone(260, 0.18, 'triangle', 0.1);
+        }
+
+        // Türkçe Sesli Okuma (SpeechSynthesis)
+        function speakText(text) {
+            if (!appState.soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'tr-TR';
+                utter.rate = 0.88; // Çocuklar için biraz daha anlaşılır hız
+                utter.pitch = 1.05;
+                window.speechSynthesis.speak(utter);
+            } catch (e) { /* Desteklenmiyorsa sessiz geç */ }
+        }
+
+        // Yıldız Ekleme & Konfeti Efekti
+        function addStar(amount = 1, originEl = null) {
+            appState.stars += amount;
+            document.getElementById('starCount').textContent = appState.stars;
+            const icon = document.getElementById('starIcon');
+            icon.classList.remove('animate-star');
+            void icon.offsetWidth;
+            icon.classList.add('animate-star');
+
+            if (originEl) {
+                spawnConfetti(originEl);
+            }
+        }
+
+        function spawnConfetti(el) {
+            const rect = el.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const symbols = ['⭐', '✨', '🌟', '🎉'];
+
+            for (let i = 0; i < 8; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.textContent = symbols[i % symbols.length];
+                piece.style.left = `${cx}px`;
+                piece.style.top = `${cy}px`;
+                const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.5);
+                const dist = 50 + Math.random() * 60;
+                piece.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                piece.style.setProperty('--ty', `${Math.sin(angle) * dist - 30}px`);
+                piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 360}deg`);
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 1200);
+            }
+        }
+
+        // Toast Bildirim (alert yerine)
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'bg-ink text-white px-4 py-2.5 rounded-2xl shadow-lg text-sm font-semibold animate-pop';
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2600);
+        }
+
+        // Görünüm Ayarları Fonksiyonları
+        function setThemeBg(color, btn) {
+            document.documentElement.style.setProperty('--bg-theme', color);
+            document.querySelectorAll('.bg-btn').forEach(b => b.classList.replace('border-skysoft-dark', 'border-slate-300'));
+            if (btn) btn.classList.replace('border-slate-300', 'border-skysoft-dark');
+        }
+
+        function changeFontSize(delta) {
+            appState.fontScale = Math.min(1.4, Math.max(0.85, +(appState.fontScale + delta).toFixed(2)));
+            document.documentElement.style.setProperty('--font-scale', appState.fontScale);
+        }
+
+        function toggleSpacing() {
+            appState.wideSpacing = !appState.wideSpacing;
+            document.body.classList.toggle('wide-spacing', appState.wideSpacing);
+            document.getElementById('spacingBtn').textContent = appState.wideSpacing ? 'Aralık: Geniş' : 'Aralık: Normal';
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (appState.soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'Ses Açık';
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-sage-light text-sage-dark border border-sage/40 text-xs sm:text-sm font-semibold hover:brightness-95 transition';
+                playTone(500, 0.1);
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Ses Kapalı';
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-100 text-slate-500 border border-slate-200 text-xs sm:text-sm font-semibold hover:brightness-95 transition';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        // Modül Geçişi
+        function switchModule(modName) {
+            appState.activeModule = modName;
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`module-${modName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                if (tab.dataset.tab === modName) {
+                    tab.className = 'nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-ink text-white shadow-sm';
+                } else {
+                    tab.className = 'nav-tab px-4 py-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white hover:bg-slate-100 text-ink border border-slate-200';
+                }
+            });
+
+            if (modName === 'drawing') {
+                setTimeout(resizeCanvas, 50);
+            }
+        }
+
+        /* ==========================================================================
+           2. MODÜL 1: HARF AVI (b-d-p-q, m-n, u-ü)
+           ========================================================================== */
+        const lhLevels = {
+            bd: { pairs: ['b', 'd'], distractors: ['p', 'b', 'd', 'q'] },
+            pq: { pairs: ['p', 'q'], distractors: ['p', 'q', 'b', 'd'] },
+            mn: { pairs: ['m', 'n'], distractors: ['m', 'n', 'u', 'r'] },
+            uu: { pairs: ['u', 'ü'], distractors: ['u', 'ü', 'n', 'ö'] }
+        };
+
+        const lhState = { level: 'bd', target: 'b', total: 0, found: 0 };
+
+        function initLetterHunt(levelKey) {
+            lhState.level = levelKey;
+            const cfg = lhLevels[levelKey];
+            lhState.target = cfg.pairs[Math.floor(Math.random() * cfg.pairs.length)];
+            lhState.found = 0;
+
+            // Seviye buton stillerini güncelle
+            document.querySelectorAll('.lh-level-btn').forEach(btn => {
+                if (btn.dataset.level === levelKey) {
+                    btn.className = 'lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-coral text-white shadow-sm transition';
+                } else {
+                    btn.className = 'lh-level-btn px-4 py-2 rounded-2xl font-bold text-sm bg-slate-100 text-ink hover:bg-coral-light transition';
+                }
+            });
+
+            // 15 adet harf kartı oluştur (en az 5-6 tanesi hedef harf olsun)
+            const totalCards = 15;
+            const targetCount = 5 + Math.floor(Math.random() * 2);
+            lhState.total = targetCount;
+
+            const cards = [];
+            for (let i = 0; i < targetCount; i++) cards.push(lhState.target);
+            const others = cfg.distractors.filter(c => c !== lhState.target);
+            for (let i = targetCount; i < totalCards; i++) {
+                cards.push(others[Math.floor(Math.random() * others.length)]);
+            }
+            // Karıştır
+            cards.sort(() => Math.random() - 0.5);
+
+            document.getElementById('lhTargetDisplay').textContent = lhState.target;
+            document.getElementById('lhFoundCount').textContent = '0';
+            document.getElementById('lhTotalCount').textContent = lhState.total;
+            document.getElementById('lhCompleteBanner').classList.add('hidden');
+
+            const grid = document.getElementById('lhGrid');
+            grid.innerHTML = '';
+
+            const pastelBgs = ['bg-skysoft-light/60', 'bg-butter-light/60', 'bg-coral-light/50', 'bg-sage-light/60'];
+
+            cards.forEach((letter, idx) => {
+                const btn = document.createElement('button');
+                const bg = pastelBgs[idx % pastelBgs.length];
+                btn.className = `${bg} h-20 sm:h-24 rounded-3xl border-2 border-slate-200/80 text-4xl font-extrabold text-ink shadow-sm hover:scale-105 hover:border-skysoft transition flex items-center justify-center focus:outline-none`;
+                btn.textContent = letter;
+                btn.onclick = () => handleLetterClick(btn, letter);
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleLetterClick(btn, letter) {
+            if (btn.dataset.found === 'true') return;
+
+            if (letter === lhState.target) {
+                btn.dataset.found = 'true';
+                btn.className = 'bg-sage text-white h-20 sm:h-24 rounded-3xl border-2 border-sage-dark text-4xl font-extrabold shadow-md flex items-center justify-center animate-pop';
+                lhState.found++;
+                document.getElementById('lhFoundCount').textContent = lhState.found;
+                playSuccessSound();
+                addStar(1, btn);
+
+                if (lhState.found === lhState.total) {
+                    document.getElementById('lhCompleteBanner').classList.remove('hidden');
+                    speakText('Harikasın! Tüm harfleri buldun.');
+                }
+            } else {
+                btn.classList.remove('animate-shake');
+                void btn.offsetWidth;
+                btn.classList.add('animate-shake');
+                playSoftErrorSound();
+            }
+        }
+
+        /* ==========================================================================
+           3. MODÜL 2: HECE ATÖLYESİ
+           ========================================================================== */
+        const syllableWords = [
+            { word: 'KEDİ', emoji: '🐱', syllables: ['KE', 'Dİ'] },
+            { word: 'GÜNEŞ', emoji: '☀️', syllables: ['GÜ', 'NEŞ'] },
+            { word: 'KİTAP', emoji: '📚', syllables: ['Kİ', 'TAP'] },
+            { word: 'ÇİÇEK', emoji: '🌸', syllables: ['Çİ', 'ÇEK'] },
+            { word: 'KELEBEK', emoji: '🦋', syllables: ['KE', 'LE', 'BEK'] },
+            { word: 'ARMUT', emoji: '🍐', syllables: ['AR', 'MUT'] },
+            { word: 'BALIK', emoji: '🐟', syllables: ['BA', 'LIK'] },
+            { word: 'YILDIZ', emoji: '⭐', syllables: ['YIL', 'DIZ'] }
+        ];
+
+        let sylIdx = 0;
+        let sylCurrentStep = 0;
+
+        function loadSyllableWord() {
+            const item = syllableWords[sylIdx];
+            sylCurrentStep = 0;
+
+            document.getElementById('sylProgress').textContent = `${sylIdx + 1} / ${syllableWords.length}`;
+            document.getElementById('sylEmoji').textContent = item.emoji;
+            document.getElementById('sylSuccessBox').classList.add('hidden');
+
+            // Yuvaları oluştur
+            const slotsEl = document.getElementById('sylSlots');
+            slotsEl.innerHTML = '';
+            item.syllables.forEach((_, i) => {
+                const slot = document.createElement('div');
+                slot.id = `syl-slot-${i}`;
+                slot.className = 'min-w-[76px] h-16 px-4 rounded-2xl border-2 border-dashed border-amber-400 bg-white/80 flex items-center justify-center text-2xl font-extrabold text-ink transition';
+                slot.textContent = '?';
+                slotsEl.appendChild(slot);
+            });
+
+            // Karışık hece bloklarını oluştur
+            const shuffled = item.syllables.map((s, i) => ({ text: s, origIdx: i }));
+            // En azından sırası karışık olsun
+            shuffled.sort(() => Math.random() - 0.5);
+            if (shuffled.every((x, i) => x.origIdx === i) && shuffled.length > 1) {
+                shuffled.reverse();
+            }
+
+            const choicesEl = document.getElementById('sylChoices');
+            choicesEl.innerHTML = '';
+            const blockColors = [
+                'bg-skysoft-light border-skysoft text-skysoft-dark',
+                'bg-coral-light border-coral text-coral-dark',
+                'bg-sage-light border-sage text-sage-dark'
+            ];
+
+            shuffled.forEach((sylObj, i) => {
+                const btn = document.createElement('button');
+                btn.className = `${blockColors[i % blockColors.length]} min-w-[84px] h-16 px-6 rounded-2xl border-2 text-2xl font-extrabold shadow-sm hover:scale-105 transition`;
+                btn.textContent = sylObj.text;
+                btn.onclick = () => handleSyllableClick(btn, sylObj.text, item);
+                choicesEl.appendChild(btn);
+            });
+        }
+
+        function handleSyllableClick(btn, sylText, item) {
+            speakText(sylText.toLowerCase());
+            if (sylText === item.syllables[sylCurrentStep]) {
+                // Doğru hece
+                const slot = document.getElementById(`syl-slot-${sylCurrentStep}`);
+                slot.textContent = sylText;
+                slot.className = 'min-w-[76px] h-16 px-4 rounded-2xl border-2 border-sage-dark bg-sage text-white flex items-center justify-center text-2xl font-extrabold shadow-sm animate-pop';
+                btn.classList.add('opacity-0', 'pointer-events-none', 'scale-75');
+                sylCurrentStep++;
+                playTone(580 + sylCurrentStep * 80, 0.12);
+
+                if (sylCurrentStep === item.syllables.length) {
+                    // Kelime tamamlandı
+                    setTimeout(() => {
+                        playSuccessSound();
+                        addStar(2, slot);
+                        speakText(item.word.toLowerCase());
+                        document.getElementById('sylSuccessText').textContent = `Harika! ${item.syllables.join(' - ')} = ${item.word}`;
+                        document.getElementById('sylSuccessBox').classList.remove('hidden');
+                    }, 350);
+                }
+            } else {
+                btn.classList.remove('animate-shake');
+                void btn.offsetWidth;
+                btn.classList.add('animate-shake');
+                playSoftErrorSound();
+            }
+        }
+
+        function speakCurrentWord() {
+            speakText(syllableWords[sylIdx].word.toLowerCase());
+        }
+
+        function nextSyllableWord() {
+            sylIdx = (sylIdx + 1) % syllableWords.length;
+            loadSyllableWord();
+        }
+
+        /* ==========================================================================
+           4. MODÜL 3: ODAKLI OKUMA, CETVEL VE HECE RENKLENDİRME
+           ========================================================================== */
+        const stories = [
+            {
+                title: 'Meraklı Sincap',
+                text: 'Küçük sincap Fındık, güneşli bir sabah ormana çıktı. Ağaçların arasında parlak kırmızı bir elma gördü. Elmayı yavaşça kokladı ve arkadaşlarıyla paylaşmaya karar verdi. Birlikte yemek her zaman daha güzeldi.'
+            },
+            {
+                title: 'Bulutların Yolculuğu',
+                text: 'Gökyüzünde bembeyaz iki bulut rüzgarla dans ediyordu. Aşağıdaki mavi denize ve yeşil tepelere el salladılar. Akşam olunca gökyüzü turuncu ve pembe renklere boyandı. Bulutlar yumuşak bir uykuya daldı.'
+            },
+            {
+                title: 'Küçük Deniz Yıldızı',
+                text: 'Mavi denizin dibinde sarı bir deniz yıldızı yaşardı. Her gün renkli balıklarla saklambaç oynardı. Bir gün parlak bir deniz kabuğu buldu. Kabuğu kulağına dayayınca dalgaların tatlı şarkısını dinledi.'
+            }
+        ];
+
+        let currentStoryText = stories[0].text;
+        let rulerEnabled = true;
+        let sylColorEnabled = false;
+        let rulerY = 48;
+
+        // Türkçe Heceleme Algoritması (Ünlü harf tabanlı)
+        function syllabifyTurkishWord(word) {
+            const vowels = 'aeıioöuüAEIİOÖUÜ';
+            const vowelIndices = [];
+            for (let i = 0; i < word.length; i++) {
+                if (vowels.includes(word[i])) vowelIndices.push(i);
+            }
+            if (vowelIndices.length <= 1) return [word];
+
+            const parts = [];
+            let start = 0;
+            for (let i = 0; i < vowelIndices.length - 1; i++) {
+                const v1 = vowelIndices[i];
+                const v2 = vowelIndices[i + 1];
+                const consonantsBetween = v2 - v1 - 1;
+                let cut;
+                if (consonantsBetween === 0) {
+                    cut = v1 + 1;
+                } else if (consonantsBetween === 1) {
+                    cut = v1 + 1;
+                } else {
+                    cut = v2 - 1;
+                }
+                parts.push(word.slice(start, cut));
+                start = cut;
+            }
+            parts.push(word.slice(start));
+            return parts;
+        }
+
+        function renderStory() {
+            const container = document.getElementById('storyContent');
+            if (!sylColorEnabled) {
+                container.textContent = currentStoryText;
+            } else {
+                // Kelimeleri koruyarak hece renklendirme uygula
+                const tokens = currentStoryText.split(/(\s+)/);
+                container.innerHTML = tokens.map(token => {
+                    if (/^\s+$/.test(token)) return token;
+                    // Noktalama işaretlerini ayır
+                    const match = token.match(/^([^a-zA-ZçğıöşüÇĞİÖŞÜ]*)([a-zA-ZçğıöşüÇĞİÖŞÜ]+)([^a-zA-ZçğıöşüÇĞİÖŞÜ]*)$/);
+                    if (!match) return token;
+                    const [, pre, core, post] = match;
+                    const syls = syllabifyTurkishWord(core);
+                    const colored = syls.map((s, idx) => `<span class="${idx % 2 === 0 ? 'syl-a' : 'syl-b'}">${s}</span>`).join('');
+                    return `${pre}${colored}${post}`;
+                }).join('');
+            }
+        }
+
+        function loadStory(index) {
+            currentStoryText = stories[index].text;
+            document.querySelectorAll('.story-btn').forEach(btn => {
+                if (Number(btn.dataset.story) === index) {
+                    btn.className = 'story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-ink text-white transition';
+                } else {
+                    btn.className = 'story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition';
+                }
+            });
+            renderStory();
+        }
+
+        function toggleCustomTextPanel() {
+            document.getElementById('customTextPanel').classList.toggle('hidden');
+        }
+
+        function applyCustomText() {
+            const val = document.getElementById('customTextInput').value.trim();
+            if (!val) {
+                showToast('Lütfen önce bir metin yazın veya yapıştırın.');
+                return;
+            }
+            currentStoryText = val;
+            document.querySelectorAll('.story-btn').forEach(btn => {
+                btn.className = 'story-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-100 text-ink hover:bg-slate-200 transition';
+            });
+            renderStory();
+            toggleCustomTextPanel();
+            showToast('Özel metin okuma alanına eklendi!');
+        }
+
+        function toggleSyllableColoring() {
+            sylColorEnabled = !sylColorEnabled;
+            const btn = document.getElementById('sylColorToggleBtn');
+            btn.textContent = sylColorEnabled ? '🌈 Hece Renklendirme: Açık' : '🌈 Hece Renklendirme: Kapalı';
+            btn.className = sylColorEnabled
+                ? 'px-4 py-2 rounded-2xl text-sm font-bold bg-butter text-amber-900 shadow-sm transition'
+                : 'px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-ink border border-slate-200 hover:bg-skysoft-light transition';
+            renderStory();
+        }
+
+        function toggleRuler() {
+            rulerEnabled = !rulerEnabled;
+            const btn = document.getElementById('rulerToggleBtn');
+            btn.textContent = rulerEnabled ? '📏 Cetvel: Açık' : '📏 Cetvel: Kapalı';
+            btn.className = rulerEnabled
+                ? 'px-4 py-2 rounded-2xl text-sm font-bold bg-skysoft text-white shadow-sm transition'
+                : 'px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-ink border border-slate-200 transition';
+
+            ['maskTop', 'rulerBar', 'maskBottom'].forEach(id => {
+                document.getElementById(id).style.display = rulerEnabled ? 'block' : 'none';
+            });
+        }
+
+        function updateRulerPosition(y) {
+            const area = document.getElementById('readingArea');
+            const barHeight = 48;
+            const maxY = Math.max(0, area.clientHeight - barHeight);
+            rulerY = Math.max(0, Math.min(y - barHeight / 2, maxY));
+
+            document.getElementById('maskTop').style.height = `${rulerY}px`;
+            document.getElementById('rulerBar').style.top = `${rulerY}px`;
+            document.getElementById('maskBottom').style.top = `${rulerY + barHeight}px`;
+        }
+
+        function readStoryAloud() {
+            speakText(currentStoryText);
+        }
+
+        // Cetvel için fare, dokunmatik ve klavye olayları
+        const readingArea = document.getElementById('readingArea');
+        readingArea.addEventListener('mousemove', (e) => {
+            if (!rulerEnabled) return;
+            const rect = readingArea.getBoundingClientRect();
+            updateRulerPosition(e.clientY - rect.top);
+        });
+        readingArea.addEventListener('touchmove', (e) => {
+            if (!rulerEnabled) return;
+            const rect = readingArea.getBoundingClientRect();
+            updateRulerPosition(e.touches[0].clientY - rect.top);
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (appState.activeModule !== 'reading' || !rulerEnabled) return;
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                updateRulerPosition(rulerY + 24 + 28);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                updateRulerPosition(rulerY + 24 - 28);
+            }
+        });
+
+        /* ==========================================================================
+           5. MODÜL 4: HARF ÇİZİM TAHTASI (CANVAS)
+           ========================================================================== */
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let currentTemplate = 'b';
+        let brushColor = '#1E293B';
+        let brushMode = 'thick'; // thin, thick, highlighter, eraser
+
+        function resizeCanvas() {
+            const wrapper = document.getElementById('canvasWrapper');
+            if (!wrapper.clientWidth) return;
+            canvas.width = wrapper.clientWidth;
+            canvas.height = wrapper.clientHeight;
+            drawTemplate();
+        }
+
+        function drawTemplate() {
+            ctx.save();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Hafif defter kılavuz çizgileri
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([6, 6]);
+            const midY = canvas.height / 2;
+            [midY - 85, midY, midY + 85].forEach(y => {
+                ctx.beginPath();
+                ctx.moveTo(20, y);
+                ctx.lineTo(canvas.width - 20, y);
+                ctx.stroke();
+            });
+
+            // Kesikli Harf Şablonu
+            if (currentTemplate) {
+                const fontSize = Math.min(canvas.width * 0.55, canvas.height * 0.72);
+                ctx.font = `700 ${fontSize}px Lexend, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#94A3B8';
+                ctx.setLineDash([12, 10]);
+                ctx.strokeText(currentTemplate, canvas.width / 2, canvas.height / 2 + 10);
+            }
+            ctx.restore();
+        }
+
+        function setTemplate(letter, btn) {
+            currentTemplate = letter;
+            document.querySelectorAll('.tpl-btn').forEach(b => {
+                b.className = b.textContent.length > 1
+                    ? 'tpl-btn px-3 h-10 rounded-xl font-bold text-sm bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition'
+                    : 'tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-white border border-slate-200 text-ink hover:bg-skysoft-light transition';
+            });
+            btn.className = btn.textContent.length > 1
+                ? 'tpl-btn px-3 h-10 rounded-xl font-bold text-sm bg-skysoft text-white shadow-sm transition'
+                : 'tpl-btn w-10 h-10 rounded-xl font-extrabold text-lg bg-skysoft text-white shadow-sm transition';
+            drawTemplate();
+            if (letter) speakText(letter);
+        }
+
+        function setBrushColor(color, btn) {
+            brushColor = color;
+            if (brushMode === 'eraser') setBrushMode('thick', document.querySelectorAll('.tool-btn')[1]);
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-skysoft-dark'));
+            btn.classList.add('ring-2', 'ring-offset-2', 'ring-skysoft-dark');
+        }
+
+        function setBrushMode(mode, btn) {
+            brushMode = mode;
+            document.querySelectorAll('.tool-btn').forEach(b => {
+                b.className = 'tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-ink hover:bg-slate-100 transition';
+            });
+            btn.className = 'tool-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white transition';
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.setLineDash([]);
+
+            if (brushMode === 'eraser') {
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 24;
+                ctx.globalAlpha = 1;
+            } else if (brushMode === 'highlighter') {
+                ctx.strokeStyle = brushColor;
+                ctx.lineWidth = 22;
+                ctx.globalAlpha = 0.25;
+            } else if (brushMode === 'thin') {
+                ctx.strokeStyle = brushColor;
+                ctx.lineWidth = 4;
+                ctx.globalAlpha = 1;
+            } else {
+                ctx.strokeStyle = brushColor;
+                ctx.lineWidth = 10;
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            if (e.cancelable) e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function endDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            ctx.closePath();
+            ctx.globalAlpha = 1;
+        }
+
+        function clearCanvas() {
+            drawTemplate();
+            playTone(320, 0.08);
+        }
+
+        function downloadCanvas() {
+            // Beyaz zeminli temiz PNG çıktısı al
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            const tCtx = tempCanvas.getContext('2d');
+            tCtx.fillStyle = '#FFFFFF';
+            tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+            tCtx.drawImage(canvas, 0, 0);
+
+            const link = document.createElement('a');
+            link.download = `harf-cizimi-${currentTemplate || 'serbest'}.png`;
+            link.href = tempCanvas.toDataURL('image/png');
+            link.click();
+            showToast('Çizim resim olarak indirildi! 🎉');
+            addStar(1);
+        }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('touchstart', startDraw, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        canvas.addEventListener('touchend', endDraw);
+        window.addEventListener('resize', () => {
+            if (appState.activeModule === 'drawing') resizeCanvas();
+        });
+
+        /* ==========================================================================
+           6. BAŞLANGIÇ YÜKLEMESİ
+           ========================================================================== */
+        window.onload = () => {
+            initLetterHunt('bd');
+            loadSyllableWord();
+            loadStory(0);
+        };
+    </script>
+</body>
+</html>
