@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Sınıf Ders Atölyesi</title>
+  <meta name="theme-color" content="#D97706" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="3. Sınıf" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../ortak/style.css" />
+</head>
+<body class="theme-cream">
+  <canvas id="confetti-canvas"></canvas>
+  <header class="topbar" id="app-topbar"></header>
+  <main class="container">
+    <div class="breadcrumb-bar" id="app-breadcrumbs"></div>
+    <div id="app-main"></div>
+  </main>
+  <script src="./data.js"></script>
+  <script src="../ortak/engine.js"></script>
+  <script>
+    window.AtolyeEngine.initGradeApp(window.GRADE_DATA);
+  </script>
+</body>
+</html>
