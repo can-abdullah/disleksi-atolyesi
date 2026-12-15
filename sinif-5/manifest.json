@@ -1,0 +1,25 @@
+{
+  "name": "5. Sınıf Ders Atölyesi",
+  "short_name": "5. Sınıf",
+  "description": "5. Sınıf Disleksi Dostu ve Animasyonlu Ders Uygulaması",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDFBF2",
+  "theme_color": "#0284C7",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
